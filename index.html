@@ -25,6 +25,7 @@ button{cursor:pointer;border:0;background:none;padding:0;text-align:left}
 :focus-visible{outline:3px solid var(--ball);outline-offset:2px;box-shadow:0 0 0 5px var(--ink)}
 .btn{min-height:44px;padding:9px 18px;background:var(--ink);color:#fff;font-weight:600;border-radius:4px;text-align:center}
 .btn:hover{background:#1d3b61}.btn:disabled{background:#c5ced8;color:#55657a;cursor:not-allowed}
+.btn.danger{background:#b3261e;color:#fff}.btn.danger:hover{background:#8f1d17}
 .btn.go{background:var(--ball);color:var(--ink)}.btn.go:hover{background:#eef86b}
 .btn.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.btn.line:hover{background:#e9eef4}
 .btn.red{background:var(--bad)}
@@ -190,6 +191,7 @@ kbd{display:inline-grid;place-items:center;min-width:34px;min-height:32px;paddin
 #duo{display:block;width:100%;height:clamp(170px,30vh,270px);border-radius:4px}
 #play.tv #keys,#play.tv #meters,#play.tv #bar{visibility:hidden}
 #cmOut{font:700 22px var(--head)}
+#dare{position:absolute;top:66px;left:18px;font:600 16px var(--body);background:rgba(16,36,61,.88);color:#fff;padding:5px 12px 5px 0;pointer-events:none}#dare b{background:#ff9d57;color:var(--ink);padding:6px 10px;margin-right:9px;font-family:var(--head)}#dare i{font-style:normal;color:#ffe14a}#dare.ok b{background:var(--ball)}#play.photo #dare,#play.tv #dare{display:none}
 </style>
 </head>
 <body data-surface="Hard">
@@ -1132,16 +1134,20 @@ const FLAG = { USA:'🇺🇸',ESP:'🇪🇸',FRA:'🇫🇷',GER:'🇩🇪',GBR:'
 const PRO_NATION = ['GER','ITA','ESP','USA','RUS','ITA','FRA','USA','AUS','ESP','SRB','USA','CAN','USA','CZE','CZE','ESP','USA','USA','ARG','RUS','NOR','ITA','RUS','KAZ','POL','GRE','BRA','ITA','AUS'];
 
 const ORIGINS = [
-  { name:'Varsity Standout', age:18, money:1800, text:'$1,800, balanced base', fx(){} },
-  { name:'European Academy Prodigy', age:16, money:1500, text:'$1,500, +35 media hype', fx(g){ g.hype=35; g.press=55; } },
-  { name:'Municipal Park Underdog', age:19, money:600, text:'$600, +6 speed, +2 forehand', fx(g){ g.st.speed+=6; g.st.forehand+=2; g.respect+=4; } },
-  { name:'NCAA Champion', age:22, money:2400, text:'$2,400, +5 serve, +45 points', fx(g){ g.st.serve+=5; g.respect+=5; awardPoints('NCAA title credit',45); } },
-  { name:'Family Tennis Legacy', age:17, money:3000, text:'$3,000, +3 volley, +15 fame', fx(g){ g.st.volley+=3; g.fame=25; } },
-  { name:'Junior Grand Slam Champ', age:17, money:2000, text:'$2,000, +3 forehand and backhand, +55 points', fx(g){ g.hype=45; g.st.forehand+=3; g.st.backhand+=3; awardPoints('Junior Slam exemption',55); } },
-  { name:'Red-Clay Specialist', age:19, money:1600, text:'$1,600, +8 clay mastery, +4 forehand', fx(g){ g.ms.clay+=8; g.st.forehand+=4; g.st.speed+=2; } },
-  { name:'Former Top-10 Hitting Partner', age:24, money:1800, text:'$1,800, +8 hard mastery, +4 forehand', fx(g){ g.ms.hard+=8; g.st.forehand+=4; g.respect+=8; } },
-  { name:'Stringer & Equipment Apprentice', age:21, money:1600, text:'$1,600, +15 reputation with every brand', fx(g){ for(const b in g.rep) g.rep[b]+=15; } },
-  { name:'Track Sprinter Crossover', age:22, money:1400, text:'$1,400, +8 speed, +4 stamina', fx(g){ g.st.speed+=8; g.st.stamina+=4; } },
+  { name:'Varsity Standout', rank:850, age:18, money:1800, text:'$1,800, balanced base', fx(){} },
+  { name:'European Academy Prodigy', rank:780, age:16, money:1500, text:'$1,500, +35 media hype', fx(g){ g.hype=35; g.press=55; } },
+  { name:'Municipal Park Underdog', rank:890, age:19, money:600, text:'$600, +6 speed, +2 forehand', fx(g){ g.st.speed+=6; g.st.forehand+=2; g.respect+=4; } },
+  { name:'NCAA Champion', rank:610, age:22, money:2400, text:'$2,400, +5 serve', fx(g){ g.st.serve+=5; g.respect+=5; } },
+  { name:'Family Tennis Legacy', rank:820, age:17, money:3000, text:'$3,000, +3 volley, +15 fame', fx(g){ g.st.volley+=3; g.fame=25; } },
+  { name:'Junior Grand Slam Champ', rank:560, age:17, money:2000, text:'$2,000, +3 forehand and backhand', fx(g){ g.hype=45; g.st.forehand+=3; g.st.backhand+=3; } },
+  { name:'Red-Clay Specialist', rank:740, age:19, money:1600, text:'$1,600, +8 clay mastery, +4 forehand', fx(g){ g.ms.clay+=8; g.st.forehand+=4; g.st.speed+=2; } },
+  { name:'Former Top-10 Hitting Partner', rank:640, age:24, money:1800, text:'$1,800, +8 hard mastery, +4 forehand', fx(g){ g.ms.hard+=8; g.st.forehand+=4; g.respect+=8; } },
+  { name:'Stringer & Equipment Apprentice', rank:870, age:21, money:1600, text:'$1,600, +15 reputation with every brand', fx(g){ for(const b in g.rep) g.rep[b]+=15; } },
+  { name:'Track Sprinter Crossover', rank:880, age:22, money:1400, text:'$1,400, +8 speed, +4 stamina', fx(g){ g.st.speed+=8; g.st.stamina+=4; } },
+  { name:'Comeback Star', rank:310, age:27, money:9000, text:'$9,000, once number 9 in the world. Two knee operations later: strong shots, slow legs, and one wildcard', fx(g){ for(const k of ['forehand','backhand','serve','power','reflexes','volley']) g.st[k]+=15; g.st.speed+=4; g.st.stamina+=2; for(const k in g.ms) g.ms[k]+=12; g.respect+=20; g.crowd+=15; g.fame=35; g.wild='ATP 250'; } },
+  { name:'Returning Veteran', rank:430, age:33, money:7000, text:'$7,000, twelve years on tour, two years away. +12 volley and reflexes, -3 speed', fx(g){ for(const k of ['forehand','backhand','serve']) g.st[k]+=11; g.st.volley+=12; g.st.reflexes+=12; g.st.power+=6; g.st.speed-=3; for(const k in g.ms) g.ms[k]+=8; g.respect+=25; } },
+  { name:'Late Bloomer', rank:690, age:25, money:3200, text:'$3,200, drove a delivery van until last year. +7 stamina, +4 power', fx(g){ g.st.stamina+=7; g.st.power+=4; g.respect+=6; } },
+  { name:'Fearless Upstart', rank:898, age:16, money:900, text:'$900, almost the last man on the list. +5 reflexes, +3 forehand, and nothing to lose', fx(g){ g.st.reflexes+=5; g.st.forehand+=3; g.hype=25; } },
 ];
 const PLAYSTYLES = [
   { name:'Aggressive Baseline Hitter', text:'+5 forehand, +4 serve, +6 hard mastery', head:100, frame:'Power', tension:51, fx(g){ g.st.forehand+=5; g.st.serve+=4; g.ms.hard+=6; } },
@@ -1234,7 +1240,7 @@ function newCareer(o){
   G.origin=or.name; G.age=or.age; G.money=or.money; or.fx(G);
   G.style=pl.name; pl.fx(G); migrate();
   if(o.hand==='Left'){ G.st.serve+=3; G.st.forehand+=2; }
-  capStats(); recalcRankings(); checkRival(true);
+  capStats(); recalcRankings(); { const at=TOUR.find(p=>p.rank===or.rank); if(at) G.points=Math.max(1,at.points); if(G.points>100) for(let i=0,left=G.points-20;i<4;i++){ const pts=i<3?Math.floor((G.points-20)/4):left; left-=pts; G.pointLog.push({ label:'Before you came here',pts,exp:26+i*8 }); } recalcRankings(); G.bestRank=G.startRank=G.rank; } checkRival(true); // your story decides where you begin
   news(`${G.first} ${G.last} turns pro and enters the rankings at #${G.rank}. No sponsors, one plain racket.`);
 }
 // ---------- relationships ----------
@@ -1438,7 +1444,8 @@ function hireCoach(name){
   G.coaches=G.coaches.filter(x=>x!==old); G.coaches.push({ ...c, chem:10, weeks:1 }); return null;
 }
 // Nobody calls a player nobody has heard of. Each kind of brand waits until you have done something, and they do not all come at once.
-const GATE={ Apparel:()=>G.rank<=400||!!G.titles.Challenger||playerTier()>=2, Racket:()=>G.rank<=300||(!!G.titles.Challenger&&G.rank<=450)||playerTier()>=2, Drink:()=>G.rank<=200||playerTier()>=3, Luxury:()=>playerTier()>=4 };
+const climb=()=>(G.startRank||9999)*.8; // a famous past is not enough: you must climb first
+const GATE={ Apparel:()=>G.rank<=Math.min(400,climb())||!!G.titles.Challenger||playerTier()>=2, Racket:()=>G.rank<=Math.min(300,climb())||(!!G.titles.Challenger&&G.rank<=450)||playerTier()>=2, Drink:()=>G.rank<=Math.min(200,climb())||playerTier()>=3, Luxury:()=>playerTier()>=4 };
 const GATE_TEXT={ Racket:'Racket brands watch players from about #300, or after a Challenger title.',Apparel:'Clothing brands start looking around #400, or after a Challenger title.',Drink:'Drinks brands start calling around #200.',Luxury:'Luxury brands wait until the top 30 or a Masters title.' };
 const OFFER_GAP=6; // weeks between two brands
 // A brand calls when it has a reason to, and only if you are at the level it signs.
@@ -2020,6 +2027,7 @@ const SERVES={
 const TOSS_IDEAL=.72, POWER_IDEAL=.86; // serve: press again when the ball is at the top, power is best just under the red
 const RISK={ pace:1.13, spread:1.35, net:.02, lead:.12, energy:.15 }; // a risk shot: faster, but the aim circle grows and it tires you
 const RISK_SERVE={ pace:1.12, edge:14, chance:.76, pow:2.6, sway:.62, heat:.34 }; // a risk SERVE is a real gamble: a tiny window at the top of the toss, a power line you must hit, and an aim circle that will not keep still
+const SLICERS=['Roger Federer','Grigor Dimitrov','Dan Evans','Lorenzo Musetti','Andy Murray','Jordan Thompson','Dusan Lajovic','Christopher O\'Connell','Hugo Gaston','Alexander Bublik','Rafael Nadal','Adrian Mannarino','Frances Tiafoe','Richard Gasquet','Corentin Moutet','Stan Wawrinka']; // men who slice a lot of backhands
 const LEVELS={
   rookie:{name:'Rookie',pace:1.03,err:-.03,spd:1.04,assist:.9,hold:.62,clock:1},
   pro:   {name:'Pro',pace:1.04,err:-.012,spd:1.03,assist:.75,hold:.64,clock:1.08},
@@ -2113,7 +2121,7 @@ class Sim{
       const need=Math.max(0,Math.hypot(s.x-p.x,s.y-p.y)-1.05*k)/spd, margin=(i-from)*TICK-need;
       if(!soft||margin>soft.margin) soft={i,margin,x:s.x,y:s.y,z:s.z,b:s.b};
       if(margin<0) continue;
-      const cost=Math.abs(s.z-k)*1.3+Math.hypot(s.x-p.x,s.y-p.y)*.14+(p.net?0:Math.abs(Math.abs(s.y)-12.4)*.12)+(s.b===0?(p.net?-1.5:.4):0)-Math.min(.4,margin)*1.5;
+      const cost=Math.abs(s.z-k)*1.3+Math.max(0,.62*k-s.z)*1.6+Math.hypot(s.x-p.x,s.y-p.y)*.14+(p.net?0:Math.abs(Math.abs(s.y)-12.4)*.12)+(s.b===0?(p.net?-1.5:.4):0)-Math.min(.4,margin)*1.5;
       if(!best||cost<best.cost) best={i,margin,cost,x:s.x,y:s.y,z:s.z,b:s.b};
     }
     return best||(soft&&{...soft,late:true});
@@ -2359,6 +2367,7 @@ class Sim{
       if((p.react-=TICK)>0){ this.drive(p,0,0,spd,16); return; }
       if(b.first&&b.i%24===0&&p.plan.late) p.plan=this.planFor(p,0)||p.plan;
       const side=this.wantSide(p,p.plan); gx=p.plan.x-side*.9*sizeOf(p); gy=p.plan.y+p.side*.4*sizeOf(p);
+      const left=(p.plan.i-b.i)*TICK; if(left<.52&&!(p.mean&&p.mean.b===b)) this.choose(p,clamp((Math.hypot(gx-p.x,gy-p.y)/Math.max(.05,left)/spd-.85)*2.2,0,1));
     } else if(p.home&&this.through(p)){ return;
     } else if(p.home&&p.swing&&p.swing.t<.26&&p.swing.kind!=='serve'){ this.drive(p,0,0,spd,lerp(26,10,this.sf.s)); return; // slide out of the shot, then turn round
     } else if(p.home){ gx=p.home.x; gy=p.home.y; spd*=.82; } else return;
@@ -2372,17 +2381,19 @@ class Sim{
     this.aiHit(p,clamp((d-1.1)/.6,0,1));
   }
   isOut(f,b){ return b.serve?false:Math.abs(f.x)>this.halfW+.25||Math.abs(f.y)>CT.L+.25; }
-  aiHit(p,stretch){
-    const b=this.ball, r=might(p), st=p.style||'', s=b.path[b.i], volley=s.b===0, foes=this.P.filter(e=>e.team!==p.team), foe=foes[0];
-    const rush=clamp(1-(p.plan.margin||0)/.4,0,1)*.6, bad=Math.max(stretch,rush), fore=(b.x-p.x)*p.hand*-p.side>=0;
-    let type='top'; const R=Math.random(), foeNet=foes.some(f=>Math.abs(f.y)<6), foeDeep=foes.every(f=>Math.abs(f.y)>12.8), inside=Math.abs(p.y)<9.5;
-    if(b.z>2.02*sizeOf(p)) type='smash'; else if(volley&&Math.abs(p.y)<7.5) type='volley';
-    else if(bad>.72) type=R<.45?'slice':R<.6?'lob':'top';
+  // Which shot is he going to play? He makes up his mind about half a second before the hit, so the backswing already shows it: a slice is prepared like a slice.
+  choose(p,bad){ const b=this.ball; if(p.mean&&p.mean.b===b) return p.mean.type; const r=might(p), st=p.style||'', foes=this.P.filter(e=>e.team!==p.team), R=Math.random(), foeNet=foes.some(f=>Math.abs(f.y)<6), foeDeep=foes.every(f=>Math.abs(f.y)>12.8), inside=Math.abs(p.y)<9.5;
+    const fore=(p.setSide||p.hand*-p.side)*-p.side*p.hand>0, love=fore?.35:p.sw&&SLICERS.includes(p.sw.back)?1.9:p.bh===1?1.35:1; let type='top'; // some men slice every second backhand, and hardly anybody slices forehands
+    if(bad>.72) type=R<.45?'slice':R<.6?'lob':'top';
     else if(foeNet) type=R<.22+.1*r?'lob':'flat';
     else if(foeDeep&&R<.05+.07*r+(inside?.08:0)) type='drop';
     else if(R<(st.includes('Aggressive')||st.includes('Big')?.42:st.includes('Spin')?.12:.24)+(inside?.2:0)) type='flat';
-    else if(R>(st.includes('Counter')||st.includes('Tactician')?.72:.87)) type='slice';
-    if(b.serve&&type==='drop') type='top';
+    else if(R>1-(st.includes('Counter')||st.includes('Tactician')?.28:.13)*love) type='slice';
+    if(b.serve&&type==='drop') type='top'; p.mean={ b,type }; return type; }
+  aiHit(p,stretch){
+    const b=this.ball, r=might(p), st=p.style||'', s=b.path[b.i], volley=s.b===0, foes=this.P.filter(e=>e.team!==p.team), foe=foes[0];
+    const rush=clamp(1-(p.plan.margin||0)/.4,0,1)*.6, bad=Math.max(stretch,rush), fore=(b.x-p.x)*p.hand*-p.side>=0;
+    let type=this.choose(p,bad); if(b.z>2.02*sizeOf(p)) type='smash'; else if(volley&&Math.abs(p.y)<7.5) type='volley';
     const S=SHOTS[type], press=(b.press||0), W=this.halfW;
     // find the open side of the court
     const cx=foes.reduce((t,f)=>t+f.x,0)/foes.length, attack=Math.random()<.25+.6*r-bad*.35;
@@ -2657,13 +2668,46 @@ const TIP={ up:[.05,-.16,.98], out:[.80,-.26,.54], front:[.10,.56,.82], back:[.1
 const swingKeys={}; // made once per pro, stroke, type and shot, then kept
 // shot = what is being hit right now: 'kick', 'slice' or 'flat' serve, 'flat', 'short' or 'lob' in a rally. The same player finishes them differently.
 function keysFor(name,sw,shot=''){
+  if((name==='slice'||name==='fslice')&&sw&&SWINGS[sw[name==='slice'?'back':'fore']]) return sliceKeys(name,sw[name==='slice'?'back':'fore'],shot==='drop');
   const role={ fore:'fore',back1:'back',back2:'back',serve:'serve' }[name], who=sw&&role&&SWINGS[sw[role]]; if(!who&&name!=='serve'||(role==='back'&&(who.h===1)!==(name==='back1'))) return STROKES[name].keys;
   const id=[name,who?sw[role]:'',who&&sw.t&&sw.t[role]||0,shot].join('|'); if(swingKeys[id]) return swingKeys[id];
-  let ks; if(!who) ks=copyKeys('serve'); else { const {v,x}=formOf(sw,role); ks=role==='serve'?serveKeys(v,x):role==='fore'?foreKeys(v,x):backKeys(name,v,x); }
+  let ks; if(!who) ks=copyKeys('serve'); else { const {v,x}=formOf(sw,role); const E=effortOf(sw[role]); ks=role==='serve'?launchServe(serveKeys(v,x),E):drive(role==='fore'?foreKeys(v,x):backKeys(name,v,x),E); }
   (role==='serve'?serveShot:rallyShot)(ks,shot,name); return swingKeys[id]=ks;
 }
+// ---------- SLICES ---------- everybody has his own. name: [racket height, steepness, how open, finish, shoulder turn, tempo, arm reach, knee bend]
+// finish: knife = long and low towards the target. float = opens up and rises. chop = short and steep. sweep = out to the side with both arms wide.
+const SLICE_OF={
+  'Roger Federer':[.06,.55,4,'knife',1.06,.94,.9,1.05],'Grigor Dimitrov':[.09,.5,2,'sweep',1.12,1.02,1,1.35],'Stan Wawrinka':[.03,.75,0,'chop',1.04,.92,.6,1.0],'Dominic Thiem':[.10,.7,4,'sweep',1.10,1.0,.8,1.1],'Richard Gasquet':[.12,.6,6,'float',1.08,1.06,.8,1.0],
+  'Stefanos Tsitsipas':[.04,.45,10,'float',.98,1.0,.7,.9],'Lorenzo Musetti':[.11,.65,6,'sweep',1.14,1.06,.95,1.15],'Dan Evans':[.02,.6,-4,'knife',1.10,.86,1,1.4],'Christopher O\'Connell':[.05,.5,3,'knife',1.02,.98,.8,1.05],'Dusan Lajovic':[.08,.55,5,'sweep',1.06,1.04,.85,1.0],
+  'Denis Shapovalov':[.10,.85,0,'sweep',1.10,.90,.9,1.0],'Novak Djokovic':[-.04,.35,8,'float',.94,.96,.6,1.15],'Rafael Nadal':[.0,.95,6,'chop',.96,.88,.45,1.2],'Andy Murray':[-.01,.4,5,'knife',1.04,.96,.85,1.3],'Carlos Alcaraz':[.04,.8,6,'chop',1.02,.86,.7,1.35],'Jannik Sinner':[-.03,.45,4,'knife',.94,.88,.75,1.0],
+  'Daniil Medvedev':[-.06,.3,12,'float',.88,1.04,.95,.7],'Alexander Zverev':[.02,.4,8,'float',.96,1.02,.7,.8],'Alex de Minaur':[-.05,.5,0,'knife',1.0,.84,.85,1.45],'Nick Kyrgios':[-.02,.9,2,'chop',.90,.80,.6,.75],'Alexander Bublik':[-.05,.7,18,'float',.84,.84,.45,.7],'Gael Monfils':[.03,.6,12,'sweep',1.0,1.1,1,.95],
+  'Frances Tiafoe':[-.04,.7,2,'chop',.94,.86,.7,1.1],'Taylor Fritz':[-.02,.45,10,'float',.90,.96,.55,.8],'Ben Shelton':[.12,.9,1,'sweep',1.08,.82,.8,.85],'Juan Martin del Potro':[.02,.35,6,'knife',1.02,1.06,.8,.75],'Jordan Thompson':[.01,.5,-3,'knife',1.08,.90,1,1.35],'Adrian Mannarino':[-.02,.25,9,'knife',.84,.92,.8,1.0],'Hugo Gaston':[-.01,.85,13,'chop',.98,.88,.6,1.2],
+};
+const SLICE_END={ // the two poses after the hit [hand, racket direction, how open], and where the other arm goes
+  knife:[[-.12,.82,.88],[-.70,.66,.26],26,[.10,.90,.92],[-.40,.88,.24],42,[-.52,-.46,1.06]], float:[[-.12,.72,.98],[-.66,.66,.36],38,[.14,.72,1.16],[-.16,.80,.58],64,[-.46,-.36,1.08]],
+  chop:[[-.16,.68,.86],[-.66,.70,.16],34,[.02,.66,.84],[-.22,.94,.10],58,[-.44,-.26,1.12]], sweep:[[-.02,.74,.98],[-.72,.58,.36],28,[.32,.70,1.14],[.02,.80,.60],46,[-.58,-.56,1.24]] };
+function sliceForm(who){ if(SLICE_OF[who]) return SLICE_OF[who]; const n=nameHash(who+'slice'), u=k=>((n>>>k*5)%31)/30, one=SWINGS[who].h===1; return [u(0)*.17-.06,.3+u(1)*.65,u(2)*15-3,['knife','float','chop','sweep'][(n>>>9)%4],.88+u(3)*.24+(one?.04:0),.84+u(4)*.24,.45+u(5)*.55,.75+(n%23)/22*.65]; }
+function sliceKeys(name,who,drop){ const id=[name,who,drop?1:0].join('|'); if(swingKeys[id]) return swingKeys[id]; const [hi,cut,open,fin,turn,tempo,reach,knee]=sliceForm(who), ks=copyKeys(name), m=name==='slice'?1:-1, c=ks.findIndex(k=>k.t===0), E=SLICE_END[fin];
+  ks.forEach((k,i)=>{ if(k.t<0){ k.sy*=turn; k.hy*=turn; if(i) k.t*=tempo; } if(i&&i<ks.length-1){ k.c*=.62+.38*knee; if(k.f) k.f+=open*(i===c?.35:.8); } });
+  ks[2].h[2]+=hi; ks[3].h[2]+=hi*.8+(cut-.6)*.10; ks[1].h[2]+=hi*.4; ks[2].s=V.norm([ks[2].s[0]+(cut-.6)*.5*m,ks[2].s[1]+(cut-.6)*.35,ks[2].s[2]]); ks[2].e=.2+hi*3; ks[c].s=V.norm([ks[c].s[0],ks[c].s[1],ks[c].s[2]+(cut-.6)*.22]); ks[c].l+=(reach-.7)*.06;
+  const a=ks[c+1], b=ks[c+2], w=m===1?1:.6; [[a,E[0],E[1],E[2]],[b,E[3],E[4],E[5]]].forEach(([k,h,s,f])=>{ const H=m===1?h:[-h[0]*.6,h[1],h[2]], X=m===1?s:[-s[0],s[1],s[2]]; k.h=V.mix(k.h,H,w); k.s=V.norm(V.mix(k.s,X,w)); k.f=k.f*(1-w)+(f+open*.6)*w; k.h[1]+=(reach-.7)*.10; }); if(m===1){ a.o=[...E[6]]; b.o=[E[6][0],E[6][1]-.04,E[6][2]+.03]; ks[c+3].h=V.mix(ks[c+3].h,b.h,.35); }
+  { const q=nameHash('hand '+who), v=k=>((Math.imul(q^(k*0x9e3779b1),0x5bd1e995)>>>7)%201-100)/100; // a personal touch on top: where the hand waits, and where it ends up
+    ks[2].h[0]-=(v(1)+1)*.04; ks[2].h[1]+=(v(2)-.4)*.055; ks[2].h[2]+=v(3)*.03; ks[3].h[0]+=v(1)*.05; ks[3].h[1]+=v(2)*.05; ks[2].s=V.norm([ks[2].s[0]+v(4)*.16,ks[2].s[1],ks[2].s[2]+v(5)*.16]); a.h[0]+=v(6)*.06; b.h[0]+=v(6)*.09; b.h[1]+=v(7)*.06; b.h[2]+=v(8)*.09; b.s=V.norm([b.s[0]+v(9)*.2,b.s[1],b.s[2]+v(10)*.2]); }
+  if(drop){ ks[c].f+=16; a.h=V.mix(ks[c+3].h,a.h,.55); a.h[2]-=.04; a.f=60; b.h=V.mix(ks[c+3].h,b.h,.4); b.f=70; a.t*=1.15; b.t*=1.2; } // a drop shot stops short, strings almost flat under the ball
+  return swingKeys[id]=ks; }
 const copyKeys=n=>STROKES[n].keys.map(k=>({ ...k,h:k.h&&[...k.h],s:[...k.s],o:Array.isArray(k.o)?[...k.o]:k.o }));
 const HOP=[0,0,-.02,-.02,.05,.11,.14,.09,.01,0,0]; // jumping into the shot: load first, then fly
+// ---------- EFFORT ---------- how hard somebody throws himself at the ball: 0 = looks like a Sunday stroll, 1 = everything he has, above 1 = he leaves the ground.
+// The famously easy ones stay easy. Everybody else gets his number from his playstyle.
+const EFFORT_OF={ 'Roger Federer':.35,'Nick Kyrgios':.5,'Alexander Bublik':.35,'Adrian Mannarino':.2,'Grigor Dimitrov':.55,'Daniil Medvedev':.5,'Lorenzo Musetti':.6,'Richard Gasquet':.5,'David Goffin':.45,'Sebastian Korda':.5,'Hubert Hurkacz':.6,'Reilly Opelka':.6,'Novak Djokovic':.75,'Andy Murray':.8,'Luca Nardi':.5,'Dan Evans':.55,'Dusan Lajovic':.6,'Hugo Gaston':.5,'Jenson Brooksby':.45,'Gael Monfils':.8,
+  'Ben Shelton':1.25,'Carlos Alcaraz':1.2,'Rafael Nadal':1.15,'Andy Roddick':1.2,'Matteo Berrettini':1.2,'Arthur Fils':1.25,'Andrey Rublev':1.2,'Jannik Sinner':1.1,'Alexander Zverev':1.1,'Taylor Fritz':1.05,'Joao Fonseca':1.2,'Holger Rune':1.1,'Denis Shapovalov':1.2,'Jakub Mensik':1.1,'Dominic Thiem':1.2,'Stan Wawrinka':1.1,'Juan Martin del Potro':1.05,'Frances Tiafoe':1.05,'Karen Khachanov':1.1,'Giovanni Mpetshi Perricard':1.1,'Thanasi Kokkinakis':1.15 };
+const effortOf=n=>EFFORT_OF[n]??(s=>/Aggressive|Big|Volley/.test(s)?1.08:/Spin/.test(s)?1:/Counter/.test(s)?.85:.72)((MORE_OF[n]||[])[2]||(TOUR.find(p=>p.name===n)||{}).style||'Aggressive');
+// More effort in a groundstroke: bigger coil, faster through the ball, chest all the way round, and the legs push.
+function drive(ks,E){ const x=clamp(E-.6,-.4,.7); ks.forEach((k,i)=>{ if(i&&i<ks.length-1){ if(k.t<0){ k.sy*=1+x*.10; k.hy*=1+x*.08; k.c+=x*.03; } else if(k.t>0){ k.sy*=1+x*.12; k.hy*=1+x*.20; k.l+=x*.035; } if(k.t<0&&k.t>-.3) k.t*=1-x*.10; } }); return ks; }
+// More effort in a serve: deeper knees, hips out over the line, then the whole body is thrown up AND forward at the ball.
+function launchServe(ks,E){ const at=t=>ks.reduce((a,k)=>Math.abs(k.t-t)<Math.abs(a.t-t)?k:a), c=at(0), i=ks.indexOf(c), [load,drop,up]=[ks[i-3],ks[i-2],ks[i-1]], [f1,f2,f3]=[ks[i+1],ks[i+2],ks[i+3]];
+  load.c+=.055*E; load.l-=.03*E; load.k-=.05*E; load.sy+=8*E; load.hy-=6*E; drop.c+=.02*E; drop.hy-=12*E; drop.l+=.015*E; up.c+=.01*E; up.l+=.06*E; up.hy-=10*E; up.k-=.03*E;
+  c.l+=.17*E; c.k-=.03*E; c.hy-=14*E; c.sy-=8*E; c.u*=1-.10*E; f1.l+=.24*E; f1.sy-=16*E; f1.hy-=12*E; f1.u*=1-.25*E; f2.l+=.16*E; f2.sy-=16*E; f2.hy-=8*E; f2.c+=.05*E; f2.u=0; f3.l+=.10*E; f3.sy-=6*E; f3.c+=.04*E; [[up,.05],[c,.11],[f1,.17],[f2,.16],[f3,.10]].forEach(([k,d])=>{ if(Array.isArray(k.o)) k.o=[k.o[0]-d*.3*E,k.o[1]+d*E,k.o[2]]; }); return ks; } // the tossing arm folds in front of the belly, not into it
 function setFinish(ks,set){ if(set) set.forEach(([h,s],i)=>{ ks[7+i].h=[...h]; ks[7+i].s=V.norm(s); }); }
 function foreKeys([height,loop,arm,fin,turn,tempo,hop,tip],[tipAt,elbow,across,,reach]){
   const ks=copyKeys('fore'), big=loop-1, T=TIP[tipAt];
@@ -2723,6 +2767,7 @@ const smooth=(a,b,x)=>{ const t=clamp((x-a)/(b-a),0,1); return t*t*(3-2*t); }, D
 // e elbow height, sy/hy shoulder and hip turn in degrees (+ = towards the racket side), c knee bend, l lean forward, k side lean, u jump
 const K=(t,h,s,o,sy,hy,c=.12,l=.1,k=0,u=0)=>({t,h,s:V.norm(s),o,sy,hy,c,l,k,u,r:0,e:0});
 const READY=t=>K(t,[.13,.42,1.08],[-.45,.55,.62],'T',0,0,.13,.17);
+const openK=(k,f)=>{ k.f=f; return k; }; // opens the strings: 0 = they look straight ahead, 90 = straight up
 const STROKES={
   fore:{ stance:'open', keys:[ READY(-.95),
     K(-.60,[.34,.24,1.28],[-.05,.12,1],'T',62,38,.13,.09),               // unit turn: shoulders and racket go together
@@ -2754,18 +2799,22 @@ const STROKES={
     K(.20,[.52,.52,1.86],[.22,.24,.94],[-.60,-.60,1.12],-44,-42,.05,.03), // arms spread like wings
     K(.38,[.66,.22,1.92],[.48,-.34,.80],[-.60,-.48,1.10],-30,-32,.07,.03),
     K(.56,[.40,.36,1.45],[.0,.1,1],[-.24,.36,1.10],-10,-12,.11,.10), READY(.80) ] },
+  // The backhand slice is its own stroke, not a backhand hit softly: one hand, chest sideways all the way, racket high behind the shoulder with the strings OPEN to the sky,
+  // then a long carving path down and forward under the ball. A(k,degrees) = how far the strings look up.
   slice:{ stance:'closed', keys:[ READY(-.95),
-    K(-.58,[-.10,.28,1.32],[-.20,.04,1],'T',-66,-42,.13,.08),
-    K(-.32,[-.24,.08,1.47],[-.20,-.42,.88],'T',-98,-62,.17,.07),         // racket head high, hand by the back shoulder, elbow bent
-    K(-.12,[-.34,.12,1.32],[-.56,-.46,.66],[-.42,-.02,1.24],-90,-60,.18,.10),
-    K(0,null,[-.88,.20,.36],[-.46,-.22,1.10],-74,-54,.17,.12),             // carve down and through
-    K(.10,[-.10,.68,.98],[-.60,.68,.40],[-.46,-.34,1.04],-64,-50,.16,.12),   // the other arm goes back only as far as it must to stay balanced
-    K(.28,[.20,.62,1.14],[-.06,.74,.66],[-.44,-.36,1.04],-50,-42,.13,.09),
-    K(.52,[.28,.42,1.18],[-.1,.4,.9],[-.24,.36,1.06],-14,-12,.12,.12), READY(.76) ] },
-  fslice:{ stance:'open', keys:[ READY(-.95), K(-.55,[.40,.16,1.46],[0,0,1],[.12,.5,1.3],62,36,.13,.08), K(-.28,[.56,-.10,1.62],[.16,-.5,.84],[.06,.56,1.3],80,42,.16,.07), K(-.10,[.54,.12,1.38],[.56,-.5,.6],[-.18,.42,1.24],52,16,.17,.1),
-    K(0,null,[.90,.14,.34],[-.28,.28,1.2],22,0,.17,.12), K(.12,[.24,.76,.94],[.42,.78,.34],[-.3,.2,1.2],-6,-10,.16,.13), K(.30,[-.08,.60,1.10],[-.3,.7,.6],[-.3,.24,1.2],-26,-18,.13,.1), READY(.70) ] },
-  fvol:{ stance:'step', keys:[ K(-.7,[.12,.46,1.12],[-.4,.5,.72],'T',0,0,.17,.18), K(-.24,[.42,.26,1.40],[.20,.02,.96],[-.08,.52,1.3],42,22,.18,.13), K(-.08,[.46,.36,1.32],[.46,.06,.86],[-.2,.44,1.26],26,10,.19,.15), K(0,null,[.80,.16,.58],[-.26,.36,1.24],14,2,.20,.17), K(.12,[.36,.72,1.14],[.60,.42,.62],[-.26,.36,1.22],4,-2,.20,.18), K(.44,[.12,.48,1.10],[-.4,.52,.70],'T',0,0,.17,.18) ] },
-  bvol:{ stance:'closed', keys:[ K(-.7,[.12,.46,1.12],[-.4,.5,.72],'T',0,0,.17,.18), K(-.24,[-.22,.28,1.40],[-.24,-.02,.96],'T',-56,-32,.18,.13), K(-.08,[-.26,.38,1.32],[-.50,.04,.84],[-.42,.1,1.3],-50,-32,.19,.15), K(0,null,[-.80,.18,.56],[-.50,-.12,1.22],-44,-30,.20,.17), K(.12,[-.10,.74,1.12],[-.62,.46,.58],[-.54,-.24,1.2],-38,-28,.20,.18), K(.44,[.12,.48,1.10],[-.4,.52,.70],'T',0,0,.17,.18) ] },
+    openK(K(-.60,[-.12,.26,1.33],[-.16,.02,1],'T',-66,-42,.13,.08),14),
+    openK(K(-.34,[-.27,.02,1.50],[-.06,-.60,.80],'T',-104,-66,.17,.06),40),           // hand by the back shoulder, elbow bent, racket head above and behind it
+    openK(K(-.15,[-.37,.04,1.38],[-.44,-.68,.58],[-.44,-.10,1.28],-100,-66,.19,.10),36), // the other hand lets go of the throat, the elbow leads
+    openK(K(-.06,[-.36,.22,1.18],[-.80,-.36,.48],[-.48,-.24,1.16],-90,-62,.20,.13),24),
+    openK(K(0,null,[-.90,.22,.34],[-.50,-.34,1.10],-80,-58,.20,.15),15),              // arm long, wrist firm, racket head above the hand, ball out in front
+    openK(K(.09,[-.14,.76,.93],[-.72,.62,.30],[-.52,-.44,1.08],-72,-55,.20,.15),30),   // under and through, towards the target
+    openK(K(.22,[.10,.82,.98],[-.34,.88,.32],[-.52,-.50,1.10],-62,-50,.18,.13),50),    // strings look at the sky, arms spread for balance
+    openK(K(.38,[.24,.72,1.12],[.04,.82,.57],[-.46,-.38,1.10],-48,-40,.15,.11),42),
+    openK(K(.56,[.24,.46,1.14],[-.12,.42,.90],[-.24,.30,1.06],-16,-14,.12,.12),14), READY(.80) ] },
+  fslice:{ stance:'open', keys:[ READY(-.95), openK(K(-.55,[.40,.16,1.46],[0,0,1],[.12,.5,1.3],62,36,.13,.08),12), openK(K(-.28,[.54,-.08,1.60],[.20,-.52,.83],[.06,.56,1.3],82,44,.17,.07),38), openK(K(-.10,[.54,.12,1.36],[.62,-.52,.55],[-.18,.42,1.24],52,18,.19,.1),32),
+    openK(K(0,null,[.90,.16,.36],[-.28,.28,1.2],24,2,.19,.13),17), openK(K(.10,[.22,.78,.94],[.62,.70,.32],[-.3,.2,1.2],2,-6,.19,.14),32), openK(K(.26,[-.02,.74,1.02],[.14,.90,.40],[-.3,.22,1.2],-16,-14,.16,.12),48), openK(K(.42,[-.04,.56,1.10],[-.3,.62,.7],[-.3,.26,1.2],-18,-14,.13,.1),24), READY(.76) ] },
+  fvol:{ stance:'step', keys:[ K(-.7,[.12,.46,1.12],[-.4,.5,.72],'T',0,0,.17,.18), openK(K(-.24,[.42,.26,1.40],[.20,.02,.96],[-.08,.52,1.3],42,22,.18,.13),16), openK(K(-.08,[.46,.36,1.32],[.46,.06,.86],[-.2,.44,1.26],26,10,.19,.15),16), openK(K(0,null,[.80,.16,.58],[-.26,.36,1.24],14,2,.20,.17),12), openK(K(.12,[.36,.72,1.14],[.60,.42,.62],[-.26,.36,1.22],4,-2,.20,.18),18), K(.44,[.12,.48,1.10],[-.4,.52,.70],'T',0,0,.17,.18) ] },
+  bvol:{ stance:'closed', keys:[ K(-.7,[.12,.46,1.12],[-.4,.5,.72],'T',0,0,.17,.18), openK(K(-.24,[-.22,.28,1.40],[-.24,-.02,.96],'T',-56,-32,.18,.13),16), openK(K(-.08,[-.26,.38,1.32],[-.50,.04,.84],[-.42,.1,1.3],-50,-32,.19,.15),16), openK(K(0,null,[-.80,.18,.56],[-.50,-.12,1.22],-44,-30,.20,.17),12), openK(K(.12,[-.10,.74,1.12],[-.62,.46,.58],[-.54,-.24,1.2],-38,-28,.20,.18),18), K(.44,[.12,.48,1.10],[-.4,.52,.70],'T',0,0,.17,.18) ] },
   serve:{ stance:'serve', keys:[ K(-.74,[.16,.42,1.02],[-.18,.86,.28],[-.02,.48,1.04],62,56,.05,.06),
     K(-.56,[.36,.04,.82],[.16,.10,-.95],[-.06,.52,1.52],72,60,.09,.02),   // both arms go down and up together
     K(-.38,[.60,-.26,1.24],[.24,-.62,.42],[-.02,.36,2.08],88,64,.17,-.05,-.10),
@@ -2800,10 +2849,10 @@ Object.assign(STROKES,{
   a_sittalk:act(1,[0,[.18,.36,1.05],[-.16,.36,1.03],{l:.10}],[.9,[.28,.46,1.26],[-.16,.36,1.03],{l:.14,sy:-6}],[1.7,[.18,.42,1.12],[-.26,.44,1.20],{l:.12,sy:6}],[2.8,[.18,.36,1.05],[-.16,.36,1.03],{l:.10}]),
 });
 STROKES.smash={ stance:'open', keys:STROKES.serve.keys.map(k=>({...k,c:Math.min(.18,k.c),u:k.u*.8})) };
-const NUM=['sy','hy','c','l','k','u','r','e']; // r = body closer to the ball (bent arm) or further away (straight arm)
+const NUM=['sy','hy','c','l','k','u','r','e','f']; // r = body closer to the ball (bent arm) or further away (straight arm)
 // Smooth curve through the key poses (Catmull-Rom), so nothing moves in straight lines
 // Every number gets its own smooth slope at each pose. Where a value turns round (top of the backswing) the slope is flat, so the body never overshoots or jerks.
-const LEADS=[...Array(9).fill(0),-.008,.022,0,0,0,0,0,0]; // hips go first, then shoulders, arm and racket: the kinetic chain
+const LEADS=[...Array(9).fill(0),-.008,.022,0,0,0,0,0,0,0]; // hips go first, then shoulders, arm and racket: the kinetic chain
 let RK=1, SZ=1; // while one body is worked out: SZ = its size, RK = 1/SZ. All rackets are 27 inches, so in a big hand the racket is relatively short
 function samplePose(name,t,ball,sw,shot){
   const ks=keysFor(name,sw,shot), n=ks.length, get=k=>{ let h=k.h; if(!h){ const b=ball||[name.startsWith('b')||name==='slice'?-.92:.92,.42,1]; h=V.mad(b,k.s,-.53*RK); } const o=k.o==='T'?V.mad(h,k.s,.27*RK):k.o==='G'?V.mad(h,k.s,.105*RK):k.o; return [...h,...k.s,...o,...NUM.map(q=>k[q]||0)]; };
@@ -2815,7 +2864,7 @@ function samplePose(name,t,ball,sw,shot){
   const track=[]; ks.forEach((k,i)=>{ if(i){ const a=ks[i-1], d=V.dot(a.s,k.s); if(d<-.1){ const back=k.t<=0?[.35,-1,.1]:[-.2,.7,.1], ax=V.norm(V.sub(k.s,a.s)), m=V.norm(V.mad(V.add(V.add(a.s,k.s),V.mul(back,.6)),ax,-V.dot(V.add(V.add(a.s,k.s),V.mul(back,.6)),ax))); track.push([(a.t+k.t)/2,m]); } } track.push([k.t,k.s]); });
   const turn=u=>{ const L=track.length; if(u<=track[0][0]) return track[0][1]; if(u>=track[L-1][0]) return track[L-1][1]; let i=0; while(i<L-2&&u>track[i+1][0]) i++; const [t0,a]=track[i],[t1,b]=track[i+1], d=t1-t0, x=(u-t0)/d, x2=x*x, x3=x2*x, sl=k=>{ const p=track[Math.max(0,k-1)],n=track[Math.min(L-1,k+1)]; return k===0||k===L-1?[0,0,0]:V.mul(V.sub(n[1],p[1]),1/(n[0]-p[0])); }, A=sl(i),B=sl(i+1);
     return V.norm(a.map((v,j)=>(2*x3-3*x2+1)*v+(x3-2*x2+x)*A[j]*d+(-2*x3+3*x2)*b[j]+(x3-x2)*B[j]*d)); };
-  const out=Array(17), all=[...out.keys()]; if(STROKES[name].act){ at(t,all,out); return out; } at(t,all.filter(j=>!LEADS[j]),out); for(const j of [9,10]) at(t+LEADS[j],[j],out); [out[3],out[4],out[5]]=turn(t); return out;
+  const out=Array(18), all=[...out.keys()]; if(STROKES[name].act){ at(t,all,out); return out; } at(t,all.filter(j=>!LEADS[j]),out); for(const j of [9,10]) at(t+LEADS[j],[j],out); [out[3],out[4],out[5]]=turn(t); return out;
 }
 
 const LEG=[.455,.445], ARM=[.305,.268], SHO=.186; // bones never change length. SHO = from the neck to the shoulder joint
@@ -2830,8 +2879,8 @@ function strokeOf(p,S){
   const rel=(x,y,z)=>{ const F=-p.side; return [(x-p.x)*F*p.hand,(y-p.y)*F,z]; };
   const name=(fore,z,type,net)=>type==='serve'?'serve':type==='smash'||z>2.02?'smash':type==='volley'||net?(fore?'fvol':'bvol'):type==='slice'||type==='drop'?(fore?'fslice':'slice'):fore?'fore':two?'back2':'back1';
   let prep=null; const coming=S.phase==='rally'&&b&&b.path&&b.path.length&&b.team!==p.team;
-  if(coming&&(p.user?p.wind||S.queue:p.plan&&!p.plan.late||p.plan&&p===S.taker)){ let dt=.4,pt=p.plan; if(p.user){ const c=S.crossing(p); if(c){ dt=c.dt; pt=p.plan&&!p.plan.late?p.plan:c.s; } } else if(p.plan) dt=(p.plan.i-b.i)*TICK;
-    if(dt<1){ const z=pt?pt.z:1, sideC=(p.setSide||p.hand*-p.side)*-p.side*p.hand, type=p.user?(S.queue?S.queue.shot:p.wind):'top', net=pt&&(pt.b===0||Math.abs(p.y)<6)&&Math.abs(p.y)<7.5&&type!=='drop'&&type!=='lob'; prep={ name:name(sideC>0,z,type,net), t:-Math.max(.02,dt), ball:[.92*sideC,.42,clamp(z,.35,1.7)] }; } }
+  if(coming&&(p.user?p.wind||S.queue:p.plan&&!p.plan.late||p.plan&&p===S.taker)){ let dt=.4,pt=p.plan; if(p.user){ const c=S.crossing(p); if(c){ dt=c.dt; pt=p.plan&&!p.plan.late?p.plan:c.s; } } else if(p.plan) dt=(p.plan.i-b.i)*TICK; dt+=S.lag||0;
+    if(dt<1){ const z=pt?pt.z:1, sideC=(p.setSide||p.hand*-p.side)*-p.side*p.hand, type=p.user?(S.queue?S.queue.shot:p.wind):p.mean&&p.mean.b===(b.of||b)?p.mean.type:'top', net=pt&&(pt.b===0||Math.abs(p.y)<6)&&Math.abs(p.y)<7.5&&type!=='drop'&&type!=='lob'; prep={ name:name(sideC>0,z,type,net), t:-Math.max(.02,dt), ball:[.92*sideC,.42,clamp(z,.35,1.7)] }; } }
   if(sw&&!(prep&&sw.t>.38)) return { name:sw.kind==='serve'?(sw.type==='smash'?'smash':'serve'):name(sw.side>0,sw.z,sw.type), t:sw.t, shot:sw.type, ball:sw.bx!=null?(v=>[v[0]<0?Math.min(-.62,v[0]):Math.max(.62,v[0]),clamp(v[1],.2,.7),clamp(v[2],.25,2)])(rel(p.x+sw.bx,p.y+sw.by,sw.z)):null };
   if(S.phase==='toss'&&p===S.server) return { name:'serve', shot:p.user?S.serveKey:S.aiKind, t:(x=>p.user&&x>-.10?-.10+.04*(1-Math.exp(-(x+.10)/.08)):Math.min(x,-.001))(S.t-TOSS_IDEAL) };
   if(S.phase==='ready'&&p===S.server) return { name:'serve', t:-.74 };
@@ -2879,8 +2928,8 @@ function wrist(A,shaft,arm,side,dt){
   if(g>most){ const k=most+.42*Math.tanh((g-most)/.42); shaft=V.norm(V.mad(V.mul(d,Math.cos(k)),u,Math.sin(k))); }
   if(dt>0&&A.shaft) shaft=turnTo(A.shaft,shaft,40*dt); return A.shaft=shaft; }
 // Which way the strings look. They follow the racket round and settle towards the net, whichever side is nearer. (A racket has two good sides.)
-function faceOf(A,s,dt,hit){
-  const flat=v=>V.mad(v,s,-V.dot(v,s)), want=flat([.12,1,.12]), sure=V.len(want); if(!A.face||dt<=0) return A.face=sure>.05?V.norm(want):V.norm(flat([1,0,.2]));
+function faceOf(A,s,dt,hit,open=0){ // open = degrees the strings look up, for a slice, a drop shot or a volley
+  const o=open*D2R, flat=v=>V.mad(v,s,-V.dot(v,s)), want=flat([.12,Math.cos(o),.12+Math.sin(o)]), sure=V.len(want); if(!A.face||dt<=0) return A.face=sure>.05?V.norm(want):V.norm(flat([1,0,.2]));
   const now=V.norm(flat(A.face)); let to=V.norm(want); if(V.dot(to,now)<0) to=V.mul(to,-1); const g=Math.acos(clamp(V.dot(now,to),-1,1)); return A.face=turnTo(now,to,Math.min(g*(1-Math.exp(-dt*(hit?45:16)*smooth(.1,.6,sure))),18*dt)); }
 
 // Big and small people move the same way, only bigger or smaller. So the whole world is shrunk to fit the standard body, the pose is worked out there, and drawing makes it big again (j.k).
@@ -2932,9 +2981,9 @@ function poseBody(p,S,dt){
   if(A.sp!=null){ A.sp+=dt/.34; if(A.sp>=1||S.phase!=='rally') A.sp=null; else split=Math.pow(Math.sin(A.sp*Math.PI),1.4)*(1-hitting); } // one whole hop, from the ground to the ground
   jump+=split*.10; crouch+=(split?.05:0)*(1-split);
   // ---- knees: sit low while waiting and running, load before the hit, then drive up and forward through the ball ----
-  const gs=st&&!acting&&!['serve','smash'].includes(st.name), bz=gs&&st.ball?st.ball[2]:1, load=gs?smooth(-.62,-.2,st.t)*(1-smooth(-.13,.05,st.t)):0, low=gs?clamp((1-bz)*.30,0,.19)*smooth(-.5,-.15,st.t)*(1-smooth(.12,.4,st.t)):0, thru=gs?smooth(-.06,.2,st.t)*(1-smooth(.34,.68,st.t)):0;
+  const gs=st&&!acting&&!['serve','smash'].includes(st.name), bz=gs&&st.ball?st.ball[2]:1, load=gs?smooth(-.62,-.2,st.t)*(1-smooth(-.13,.05,st.t)):0, low=gs?clamp((1-bz)*.30+Math.max(0,.62-bz)*.30,0,.30)*smooth(-.5,-.15,st.t)*(1-smooth(.12,.4,st.t)):0, thru=gs?smooth(-.06,.2,st.t)*(1-smooth(.34,.68,st.t)):0;
   if(!acting&&!(st&&['serve','smash'].includes(st.name))){ crouch=lerp(crouch+.055+load*.075,.09+.009*Math.min(sp,6.5)+load*.03,legW)+low*(1-legW*.4)+sl*.10; lean+=.07+low*1.1+load*.05; const pop=gs&&(st.name==='fore'||st.name==='back2')?smooth(-.06,.05,st.t)*(1-smooth(.08,.24,st.t))*(1-sl)*(1-legW):0; jump+=pop*(.02+clamp(bz-1.15,0,.4)*.22); }
-  if(!acting&&stn){ const most=lerp(.25,.21,sl); if(crouch>most-.05) crouch=most-.05+.05*Math.tanh((crouch-most+.05)/.05); } // knees bend a lot, but never down to the floor
+  if(!acting&&stn){ const most=lerp(.25,.21,sl)+Math.min(.09,Math.max(0,low-.12)*.6); if(crouch>most-.05) crouch=most-.05+.05*Math.tanh((crouch-most+.05)/.05); } // knees bend a lot, but never down to the floor
   // ---- upper body: fold and dip the hitting shoulder while loading, then drive the chest up and over the front foot ----
   const bs=st&&st.ball?Math.sign(st.ball[0])||1:1, ground=gs&&!st.name.endsWith('vol'), full=!acting&&!(st&&['serve','smash'].includes(st.name)), wind=gs?smooth(-.58,-.20,st.t)*(1-smooth(-.05,.12,st.t))*(ground?1:.5):0, over=gs?smooth(-.09,.15,st.t)*(1-smooth(.42,.76,st.t))*(ground?1:.5):0;
   const one=st&&(st.name.endsWith('slice')||st.name==='back1')?.35:1; // one hand on the racket: the chest stays up and sideways, it does not chase the ball
@@ -2983,27 +3032,29 @@ function poseBody(p,S,dt){
   if(!still){ const v=[vr,vf], o=A.cv||[0,0,0,0], lim=38*dt; if(A.v0){ const d=[A.v0[0]-v[0],A.v0[1]-v[1]], l=Math.hypot(...d); if(l>lim&&l<9){ const k=(l-lim)/l*.75; o[2]+=d[0]*k; o[3]+=d[1]*k; } } A.v0=v; const w=13,e=Math.exp(-w*dt); for(const i of [0,1]){ const c=o[i+2]+w*o[i], x=o[i]; o[i]=(x+c*dt)*e; o[i+2]=(o[i+2]-w*c*dt)*e; } A.cv=o;
 [px,py,pz]=glide(A,'pel',[px,py,pz],dt,.022); px+=clamp(o[0],-.22,.22); py+=clamp(o[1],-.22,.22); } else A.cv=A.v0=A.gl=null;
   if(sit){ px=0; py=-.04; pz=.53*RK; }
-  const kick=st&&st.name==='serve'?smooth(.0,.16,st.t)*(1-smooth(.34,.6,st.t))*(sv?sv.v[5]:1):0;
+  const eff=p.sw&&SWINGS[p.sw.serve]?effortOf(p.sw.serve):.8, kick=st&&st.name==='serve'?smooth(-.07,.13,st.t)*(1-smooth(.34,.6,st.t))*(sv?sv.v[5]:1)*(.82+.28*eff):0;
   const push=st&&(st.name==='fore'||st.name==='fslice')?1:st&&st.name.startsWith('back')?0:-1; // the foot that pushed comes up on its toes and turns
-  const feet=A.feet.map((f,i)=>{ let z=.075+f.lift+(i&&pin<1?Math.sin(pin*Math.PI)*.03:0)+Math.max(0,jump-.015)*(split?.95:.9), g=fc[i][1], pitch=f.t<1?Math.sin(f.t*Math.PI)*-.3-.75*(1-f.t)*Math.min(1,sp/4)+.25*smooth(.6,1,f.t)*legW:0; if(f.pt!=null) pitch=f.pt; if(A.slide&&i!==A.slide.lead){ pitch-=.6*sl; z+=.05*sl; } if(jump>.03) pitch-=.5*Math.min(1,jump*6); if(i===1&&kick){ z+=kick*.42; g-=kick*.42; pitch-=kick*1.1; } if(i===0&&st&&st.name==='serve'&&st.t>0) g+=smooth(0,.2,st.t)*.16*(sv?sv.x[4]:1)*(1-smooth(.4,.7,st.t)); if(i===0&&sv&&sv.x[6]&&st&&st.name==='serve') pitch+=.42*smooth(-.74,-.6,st.t)*(1-smooth(-.5,-.36,st.t)); if(st&&hitting&&i===push&&jump<.05){ const w=smooth(-.08,.14,st.t)*(1-smooth(.42,.62,st.t)); pitch-=.75*w; z+=.075*w; } return { p:[fc[i][0],g,z],yaw:f.yaw,pitch }; });
+  const feet=A.feet.map((f,i)=>{ let z=.075+f.lift+(i&&pin<1?Math.sin(pin*Math.PI)*.03:0)+Math.max(0,jump-.015)*(split?.95:.9), g=fc[i][1], pitch=f.t<1?Math.sin(f.t*Math.PI)*-.3-.75*(1-f.t)*Math.min(1,sp/4)+.25*smooth(.6,1,f.t)*legW:0; if(f.pt!=null) pitch=f.pt; if(A.slide&&i!==A.slide.lead){ pitch-=.6*sl; z+=.05*sl; } if(jump>.03) pitch-=.5*Math.min(1,jump*6); if(st&&st.name==='serve'&&jump>.02) g-=Math.min(1,jump*7)*(i?.20:.13)*eff*(1-smooth(.06,.2,st.t)); /* in the air the legs trail behind the hips: the body is one long line leaning into the court */ if(i===1&&kick){ z+=kick*.42; g-=kick*.42; pitch-=kick*1.1; } if(i===0&&st&&st.name==='serve'&&st.t>0) g+=smooth(0,.2,st.t)*.16*(sv?sv.x[4]:1)*(1-smooth(.4,.7,st.t)); if(i===0&&sv&&sv.x[6]&&st&&st.name==='serve') pitch+=.42*smooth(-.74,-.6,st.t)*(1-smooth(-.5,-.36,st.t)); if(st&&hitting&&i===push&&jump<.05){ const w=smooth(-.08,.14,st.t)*(1-smooth(.42,.62,st.t)); pitch-=.75*w; z+=.075*w; } return { p:[fc[i][0],g,z],yaw:f.yaw,pitch }; });
   const pzT=pz; feet.forEach(f=>{ const d=Math.hypot(f.p[0]-px,f.p[1]-py); if(f.p[2]<.2) pz=Math.min(pz,f.p[2]+.03+Math.sqrt(Math.max(.12,.79-d*d))); }); pz=Math.max(.52,pz); { const drop=pzT-pz; A.drop=A.drop==null||snap?drop:A.drop+(drop-A.drop)*(1-Math.exp(-dt*16)); pz=pzT-A.drop; const lv=A.lv==null?pz:A.lv+(pz-A.lv)*(1-Math.exp(-dt*lerp(60,3.4,A.gait?legW:0))); A.lv=snap?pz:lv; pz=A.lv; } // running: the hips and head stay level, the legs do the work if(sit) pz=.53; // hips glide between steps
   const mo=(()=>{ const [x,y]=A.ac, l=Math.hypot(x,y)||1, k=Math.min(.30,l*.017)*(1-hitting*.45)*(brake>0?.5:1); return acting?[0,0]:[x/l*k,y/l*k]; })(); // leaning into a start or a stop
   const ax=a=>[Math.cos(a),-Math.sin(a),0], fw=a=>[Math.sin(a),Math.cos(a),0], hr=ax(hy),hf=fw(hy),sr=ax(sy),sf=fw(sy), pel=[px,py,pz];
-  const lf=V.mad(V.mul(fw(lerp(A.yaw+hy*.3,A.ry,A.tw)),lean+fold+legW*(back?-.12:.12)+Math.min(.09,sp*.014)),[1,0,0],roll+mo[0]+sideB).map((v,i)=>i===1?v+mo[1]:v); { const L=Math.hypot(lf[0],lf[1]), k=L>.40?soft(L,.40,.26)/L:1; lf[0]*=k; lf[1]*=k; A.fit=k; /* a back leans about 33 degrees at most */ if(gs){ const k=clamp(over,0,1)*(1-legW); lf[1]+=Math.abs(lf[0])*.35*k; lf[0]*=1-.65*k; } /* after the hit the chest goes at the net, not sideways */ if(A.tb){ lf[0]+=vr/sp*.34*legW; lf[1]+=vf/sp*.34*legW; } { const L=Math.hypot(lf[0],lf[1]), k=L>.5?soft(L,.5,.2)/L:1; lf[0]*=k; lf[1]*=k; } if(!still) [lf[0],lf[1]]=glide(A,'lean',lf,dt,.05); } { const z=spineAt(pel,lf,SPINE)[2]; A.nz=A.nz==null||snap||!A.gait?z:A.nz+(z-A.nz)*(1-Math.exp(-dt*5)); const go=A.gait?clamp(A.nz-z,-.05,.05)*legW:0; A.nc=p.demo?0:(A.nc||0)+(go-(A.nc||0))*(1-Math.exp(-dt*12)); pel[2]+=A.nc; } /* running: the head stays level */ const up=spineDir(lf,1), chest=spineAt(pel,lf,.44), tilt=dip+roll*-1.3+(st&&st.name==='serve'?smooth(-.5,-.2,st.t)*(1-smooth(-.12,0,st.t))*-.35:0);
+  const sg=st&&st.name==='serve'?smooth(-.05,.1,st.t)*eff:0; // after a serve the chest goes right down over the front leg
+  const lf=V.mad(V.mul(fw(lerp(A.yaw+hy*.3,A.ry,A.tw)),lean+fold+legW*(back?-.12:.12)+Math.min(.09,sp*.014)),[1,0,0],roll+mo[0]+sideB).map((v,i)=>i===1?v+mo[1]:v); { const L=Math.hypot(lf[0],lf[1]), k=L>.40+.12*sg?soft(L,.40+.12*sg,.26)/L:1; lf[0]*=k; lf[1]*=k; A.fit=k; /* a back leans about 33 degrees at most */ if(gs){ const k=clamp(over,0,1)*(1-legW); lf[1]+=Math.abs(lf[0])*.35*k; lf[0]*=1-.65*k; } /* after the hit the chest goes at the net, not sideways */ if(A.tb){ lf[0]+=vr/sp*.34*legW; lf[1]+=vf/sp*.34*legW; } { const L=Math.hypot(lf[0],lf[1]), k=L>.5+.1*sg?soft(L,.5+.1*sg,.2)/L:1; lf[0]*=k; lf[1]*=k; } if(!still) [lf[0],lf[1]]=glide(A,'lean',lf,dt,.05); } { const z=spineAt(pel,lf,SPINE)[2]; A.nz=A.nz==null||snap||!A.gait?z:A.nz+(z-A.nz)*(1-Math.exp(-dt*5)); const go=A.gait?clamp(A.nz-z,-.05,.05)*legW:0; A.nc=p.demo?0:(A.nc||0)+(go-(A.nc||0))*(1-Math.exp(-dt*12)); pel[2]+=A.nc; } /* running: the head stays level */ const up=spineDir(lf,1), chest=spineAt(pel,lf,.44), tilt=dip+roll*-1.3+(st&&st.name==='serve'?smooth(-.5,-.2,st.t)*(1-smooth(-.12,0,st.t))*-.35:0);
   const flatS=V.norm(V.mad(sr,up,-V.dot(sr,up)*.9)), shR=V.norm(V.mad(flatS,up,tilt*.75)), /* the shoulders sit square on the ribs and tip a little: they never slide along the back */ neck=spineAt(pel,lf,SPINE), reachUp=smooth(1.5,2.1,hand[2]), shd=s=>V.mad(V.mad(spineAt(pel,lf,.455),shR,s*SHO),[0,0,1],s>0?reachUp*.035+elb*.012:smooth(1.6,2.1,off[2])*.03);
   // body has moved, so carry the arms along with it (the contact point stays on the ball)
   const mv=[px,py,Math.min(0,pz-.955+.12)*.8], free=st&&st.name!=='serve'&&st.name!=='smash'?smooth(.015,.11,Math.abs(st.t)):1; { const d=fw(lerp(A.yaw+hy*.3,A.ry,A.tw)); const k=A.fit; mv[0]+=(d[0]*fold+sideB)*.42*k; mv[1]+=d[1]*fold*.42*k; mv[2]-=fold*.10*k; } hand=V.mad(hand,mv,free*.8); off=V.mad(off,mv,.8*(st&&st.name==='back2'?free:1));
   const holdAt=[.105*RK,.27*RK].map(a=>acting||p.look&&p.look.bare?0:1-smooth(.04,.12,V.len(V.sub(q.slice(6,9),V.mad(q.slice(0,3),shaft,a))))); // is the other hand on the racket?
   { const arm=clamp((fc[0][1]-fc[1][1])*Math.cos(A.ry)+(fc[0][0]-fc[1][0])*Math.sin(A.ry),-.8,.8); A.arm=A.arm==null?arm:A.arm+(arm-A.arm)*(1-Math.exp(-dt*15)); } if(runW>.01){ const sw=clamp(A.arm*1.5,-.9,.9), a=(s,f,z)=>V.add(V.add(shd(s),V.mul(fw(A.yaw),f)),V.add(V.mul(ax(A.yaw),s*.05),[0,0,z])); hand=V.mix(hand,a(1,.16+sw*.38,-.34+Math.abs(sw)*.07),runW*.9); off=V.mix(off,a(-1,.16-sw*.38,-.30+Math.abs(sw)*.07),runW*.9); shaft=V.norm(V.mix(shaft,V.add(V.mul(fw(A.yaw),.8),[-.25,0,.35]),runW*.8)); }
   const legs=[-1,1].map((s,i)=>{ const hip=V.mad(V.mad(pel,hr,s*.095),[0,0,1],-.02), f=feet[i], kf=fw(lerp(f.yaw*.6+hy*.4,A.ry,A.gait?A.tw*.8:0)), r=ik(hip,V.add(f.p,V.add([0,0,.0],V.mul(fw(f.yaw),f.pitch*.05))),LEG[0],LEG[1],V.add(kf,V.mul(hr,s*lerp(.18,.02,legW)))); return { hip,knee:r.j,ankle:r.e,yaw:f.yaw,pitch:f.pitch,f:kf }; });
-  const high=smooth(1.35,1.8,hand[2]), R=shd(1),L=shd(-1), poleR=V.add(V.mul(sr,.55+high*.5),V.add(V.mul(sf,-.35+1.1*smooth(px+.12,px-.12,hand[0])+(st&&st.name==='back2'?2.1*smooth(.08,.24,st.t)*(1-smooth(.52,.74,st.t)):0)),[0,0,-.75+high*.6+elb*1.25+.5*smooth(px,px-.2,hand[0])])); let aR=ik(R,hand,ARM[0],ARM[1],poleR,1); const shaft0=snap||dt<=0?null:A.shaft; if(!acting) shaft=wrist(A,shaft,aR,sr,snap?0:dt);
-  if(st&&st.ball&&!p.demo&&!acting&&Math.abs(st.t)<.09){ const w=1-smooth(.03,.09,Math.abs(st.t)); const go=V.sub(V.mad(st.ball,shaft,-.53*RK),aR.e), far=V.len(go); hand=V.mad(aR.e,go,w*Math.min(1,.13/Math.max(.001,far))); aR=ik(R,hand,ARM[0],ARM[1],poleR,1); } // the middle of the strings goes to the ball
+  const high=smooth(1.35,1.8,hand[2]), R=shd(1),L=shd(-1), poleR=V.add(V.mul(sr,.55+high*.5),V.add(V.mul(sf,-.35+1.1*smooth(px+.12,px-.12,hand[0])+(st&&st.name==='back2'?2.1*smooth(.08,.24,st.t)*(1-smooth(.52,.74,st.t)):0)),[0,0,-.75+high*.6+elb*1.25+.5*smooth(px,px-.2,hand[0])])); if(gs&&st.ball){ const d=clamp((.72-st.ball[2])/.4,0,1)*smooth(-.22,-.05,st.t)*(1-smooth(.03,.2,st.t)); if(d>0) shaft=V.norm(V.mad(shaft,[0,0,-1],d*.62)); } /* low ball: the racket head goes down to it */ let aR=ik(R,hand,ARM[0],ARM[1],poleR,1); const shaft0=snap||dt<=0?null:A.shaft; if(!acting) shaft=wrist(A,shaft,aR,sr,snap?0:dt);
+  const dig=gs&&st.ball?clamp((.72-st.ball[2])/.4,0,1):0;
+  if(st&&st.ball&&!p.demo&&!acting&&Math.abs(st.t)<.09){ const w=1-smooth(.03,.09,Math.abs(st.t)); const go=V.sub(V.mad(st.ball,shaft,-.53*RK),aR.e), far=V.len(go); hand=V.mad(aR.e,go,w*Math.min(1,(.13+dig*.30)/Math.max(.001,far))); aR=ik(R,hand,ARM[0],ARM[1],poleR,1); } // the middle of the strings goes to the ball
   holdAt.forEach((w,i)=>{ off=V.mix(off,V.mad(aR.e,shaft,[.105,.27][i]*RK),w*(1-runW)); }); const poleL=V.add(V.mul(sr,-.6),V.add(V.mul(sf,-.2),[0,0,-.8])); let aL=ik(L,off,ARM[0],ARM[1],poleL,1);
   if(holdAt[0]>.5&&!(st&&Math.abs(st.t)<.03)){ const miss=V.sub(off,aL.e); if(V.len(miss)>.004){ hand=V.mad(aR.e,miss,-holdAt[0]); aR=ik(R,hand,ARM[0],ARM[1],poleR,1); off=V.mad(aR.e,shaft,.105*RK); aL=ik(L,off,ARM[0],ARM[1],poleL,1); } } // two hands on the grip: if one cannot reach, the other brings the racket to it
   aR=elbow(A,'eR',R,aR,pel,neck,snap?0:dt);
   if(!acting){ const d=V.norm(V.sub(aR.e,aR.j)), g=Math.acos(clamp(V.dot(d,shaft),-1,1)); if(g>1.75){ shaft=turnTo(d,shaft,1.75+.2*Math.tanh((g-1.75)/.2)); if(shaft0) shaft=turnTo(shaft0,shaft,40*dt); A.shaft=shaft; if(holdAt[0]>.5) aL=ik(L,V.mad(aR.e,shaft,.105*RK),ARM[0],ARM[1],poleL,1); } } // the last word belongs to the wrist, and the second hand goes with the grip
   aL=elbow(A,'eL',L,aL,pel,neck,snap?0:dt);
-  const strings=acting?null:faceOf(A,shaft,snap?0:dt,st&&Math.abs(st.t)<.05);
+  const strings=acting?null:faceOf(A,shaft,snap?0:dt,st&&Math.abs(st.t)<.05,q[17]||0);
   // eyes on the ball
   let look=[sf[0]*.3,1,-.05]; const b=S.ball; const hold=st&&st.name==='fore'&&p.sw&&DETAIL[p.sw.fore]&&DETAIL[p.sw.fore].F[5]; if(p.look3) look=hold&&st.t>-.1&&st.t<.26?V.norm([.55,.9,-.5]):p.look3; else if(hold&&st.ball&&st.t<.26&&st.t>-.12) look=V.norm(V.sub(st.ball,[px,py,1.65])); else if(st&&st.ball&&Math.abs(st.t)<.12) look=V.norm(V.sub(st.ball,[px,py,1.65])); else if(b){ const c=C(b.x,b.y); look=V.norm([c[0]-px,Math.max(c[1]-py,.1),b.z-1.65]); }
   let hyaw=clamp(Math.atan2(look[0],look[1])-sy,-1.35,1.35)+sy, hp=clamp(Math.asin(clamp(V.norm(look)[2],-1,1)),-.55,.9); A.hy=A.hy==null?hyaw:A.hy+(hyaw-A.hy)*(snap?1:1-Math.exp(-dt*14)); A.hp=A.hp==null?hp:A.hp+(hp-A.hp)*(snap?1:1-Math.exp(-dt*14));
@@ -3263,7 +3314,7 @@ class CourtView{
     const m=this.sim.me, k=1-Math.exp(-dt*3), c=!this.sim.lv?'follow':SET.cam==='spider'&&!(this.info.level>=5)?'follow':SET.cam; this.zoom+=(1-this.zoom)*(1-Math.exp(-dt*2.2)); const z=1-this.zoom;
     // each camera: how much it follows you sideways, where it stands, how high, how far it looks down, and the zoom
     const v=c==='low'?[.92,m.y-5.6,2.0,.115,.74]:c==='spider'?[.22,-23.5+Math.min(0,m.y+12)*.9,25,.86,.94]:c==='tv'?[.06,-32.5,14.5,.42,1.18]:c==='third'?[.86,m.y-7.4,3.7,.235,.82]:[.32,-24.5+Math.min(0,m.y+12)*.9+Math.max(0,m.y+9)*.12,9,.36,1], w=this.cams||(this.cams=[...v]); v.forEach((x,i)=>{ if(i>1) w[i]+=(x-w[i])*k; });
-    this.cx+=(m.x*v[0]-this.cx)*k; this.cy+=(v[1]-this.cy)*k; this.f=Math.min(this.H*1.5,this.W*1.24)*(1-.22*z)*w[4]; this.cz=w[2]+z*9; this.ca=Math.cos(w[3]+z*.12); this.sa=Math.sin(w[3]+z*.12); this.cy0=this.cy-z*4; }
+    this.cx+=(m.x*v[0]-this.cx)*k; this.cy+=(v[1]-this.cy)*k; this.pushed=(this.pushed||0)+((this.push||0)-(this.pushed||0))*(1-Math.exp(-dt*1.2)); this.f=Math.min(this.H*1.5,this.W*1.24)*(1-.22*z)*w[4]*(1+this.pushed); this.cz=w[2]+z*9; this.ca=Math.cos(w[3]+z*.12); this.sa=Math.sin(w[3]+z*.12); this.cy0=this.cy-z*4; }
   proj(x,y,z){ const dx=x-this.cx,dy=y-this.cy0,dz=z-this.cz, d=Math.max(.8,dy*this.ca-dz*this.sa), u=dy*this.sa+dz*this.ca, s=this.f/d; return [this.W/2+dx*s,this.H*.43-u*s,s]; }
   poly(pts,fill){ const g=this.g; g.fillStyle=fill; g.beginPath(); pts.forEach((p,i)=>{ const q=this.proj(...p); i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]); }); g.closePath(); g.fill(); }
   rect(x0,y0,x1,y1,c){ this.poly([[x0,y0,0],[x1,y0,0],[x1,y1,0],[x0,y1,0]],c); }
@@ -3494,7 +3545,7 @@ const PLAY={
     const L=this.open(o); const m=L.match=new Match({ opp:o.opp,surface:o.surface,cond:o.cond,sets:o.sets,isFinal:o.isFinal,every:SET.points==='all',points:SET.points,serveMe:o.serveMe,doubles:!!o.partner,career:!!o.career,
       playPoint:c=>this.point(c), ticker:(t,b)=>this.ticker(t,b), onScore:()=>this.score(), setBreak:(w,s)=>this.setBreak(w,s) });
     this.score(); let res;
-    try{ await this.ticker(`${o.title}<br>${esc(G.last)} v ${esc(o.opp.name.split(' ').slice(1).join(' '))}`,true,1700); const won=await m.run(); await wait(300); res={ won }; }
+    try{ await this.ticker(`${o.title}<br>${esc(G.last)} v ${esc(o.opp.name.split(' ').slice(1).join(' '))}`,true,1700); if(o.career&&!o.partner&&(o.isFinal||isBig(o.opp))) await this.gamePlan(L,o.isFinal?'The final':'Nobody expects you to win this',o.isFinal?'You sit in the tunnel with a towel over your head. One more match.':`${esc(o.opp.name)} walks past without looking at you. You have about a minute to decide.`); const won=await m.run(); await wait(300); res={ won }; }
     catch(e){ if(e!=='retired'){ this.close(); throw e; } res={ won:false, retired:true }; }
     res.score=m.done.map(s=>s.join('-')).join(', '); res.stats=m.stats; if(o.career){ G.sig=L.sim.sigMeter; const s=m.stats,t=G.stats; t.aces+=s.aces; t.winners+=s.winners; t.errors+=s.errors; t.fastest=Math.max(t.fastest,s.fastest); }
     this.close(); return res;
@@ -3511,25 +3562,33 @@ const PLAY={
     $('#lesson').hidden=!o.practice; $('#score').hidden=!!o.practice; $('#tag').innerHTML=''; $('#board').hidden=$('#review').hidden=true; $('#play').classList.remove('photo'); $('#bar').innerHTML=[['camera','Camera'],['help','Controls'],['photo','Photo']].map(([a,t])=>`<span><kbd>${esc(keyOf(a))}</kbd>${t}</span>`).join(''); this.keys(); this.meters();
     const loop=t=>{ if(this.live!==L) return; requestAnimationFrame(loop); const dt=Math.min(.05,(t-(L.last||t))/1000); L.last=t; try{ this.frame(L,dt); this.guard(L,dt); }catch(e){ if(!L.broke) console.error(e); if((L.broke=(L.broke||0)+1)>90){ L.broke=0; this.redo(L); } } }; requestAnimationFrame(loop); return L;
   },
-  close(){ this.live=null; SND.hush(); INPUT.on=false; INPUT.onPress=INPUT.onRelease=null; $('#play').hidden=true; $('#ticker').className=''; },
+  close(){ const de=$('#dare'); if(de) de.hidden=true; if(this.view) this.view.push=0; this.live=null; SND.hush(); INPUT.on=false; INPUT.onPress=INPUT.onRelease=null; $('#play').hidden=true; $('#ticker').className=''; },
   // The match may never stop. If a rally or a point hangs, it is simply played again.
   guard(L,dt){ if(!L.match||L.paused||L.review||L.replay||L.photo||!L.pointDone||L.sim.phase==='ready'||L.sim.phase==='toss'){ L.still=0; return; } const b=L.sim.ball, now=(b&&b.i)+L.sim.phase+L.sim.rally; if(now!==L.was){ L.was=now; L.still=0; } else if((L.still=(L.still||0)+dt)>5) this.redo(L); },
   redo(L){ L.still=0; if(L.pointDone&&L.sim.c) L.sim.startPoint(L.sim.c); },
   frame(L,dt){
     INPUT.poll(); const S=L.sim; if(L.replay) return TAPE.draw(L,L.paused?0:dt);
     if(!L.paused&&!L.review){ L.slow+=(1-L.slow)*dt*2.5; L.acc+=dt*S.lv.clock*S.sf.clock*L.slow; let n=0;
-      while(L.acc>=TICK&&n++<12){ L.acc-=TICK; const inp=INPUT.read(S); if(S.server) S.step(L.o.auto?L.o.auto(S):inp); }
+      while(L.acc>=TICK&&n++<12){ L.acc-=TICK; this.keepOld(L,S); const inp=INPUT.read(S); if(S.server) S.step(L.o.auto?L.o.auto(S):inp); }
       for(const e of S.ev) this.event(L,e); S.ev=[]; if((L.mt=(L.mt||0)+dt)>.12){ L.mt=0; this.meters(); this.keysState(); }
       const E=S.me.emote; if(E&&(E.t+=dt)>2.4) S.me.emote=null; }
-    L.view.draw(L.paused&&!L.photo?0:dt*S.lv.clock*S.sf.clock); // the bodies keep the same time as the ball
-    if(!L.paused&&!L.review) TAPE.rec(L);
+    const back=L.paused||L.review?null:this.between(L,S);
+    try{ L.view.draw(L.paused&&!L.photo?0:dt*S.lv.clock*S.sf.clock); // the bodies keep the same time as the ball
+      if(!L.paused&&!L.review) TAPE.rec(L); } finally{ if(back) back(); }
   },
+  // The match is calculated 120 times a second, but a screen shows its pictures at other moments. So every picture is drawn exactly between two steps:
+  // without this the ball and the players tremble a little, however fast the computer is.
+  keepOld(L,S){ const b=S.ball, o=L.old||(L.old={ P:[] }); S.P.forEach((p,i)=>{ const q=o.P[i]||(o.P[i]={}); q.p=p; q.x=p.x; q.y=p.y; q.t=p.swing?p.swing.t:null; q.sw=p.swing; }); o.b=b; if(b){ o.x=b.x; o.y=b.y; o.z=b.z; } },
+  between(L,S){ const o=L.old; if(!o) return null; const a=clamp(L.acc/TICK,0,1), lag=(1-a)*TICK, undo=[], set=(q,k,v)=>{ const was=q[k]; q[k]=v; undo.push(()=>{ q[k]=was; }); };
+    S.P.forEach((p,i)=>{ const q=o.P[i]; if(!q||q.p!==p||Math.hypot(p.x-q.x,p.y-q.y)>.3) return; set(p,'x',lerp(q.x,p.x,a)); set(p,'y',lerp(q.y,p.y,a)); if(p.swing&&p.swing===q.sw) set(p.swing,'t',Math.max(0,p.swing.t-lag)); });
+    const b=S.ball; if(b&&b===o.b&&Math.hypot(b.x-o.x,b.y-o.y,b.z-o.z)<1.5){ set(b,'x',lerp(o.x,b.x,a)); set(b,'y',lerp(o.y,b.y,a)); set(b,'z',lerp(o.z,b.z,a)); }
+    set(S,'time',S.time-lag); set(S,'t',S.t-lag); set(S,'lag',lag); return ()=>{ while(undo.length) undo.pop()(); }; },
   point(c){
     const L=this.live; if(L.abort) return Promise.reject('retired');
-    return new Promise((ok,no)=>{ L.reject=no; L.tag=c.tag; L.tape=null; L.hitT=0; $('#ticker').className=''; L.view.zoom=.15; INPUT.block=true; const hot=/POINT/.test(c.tag);
+    return new Promise((ok,no)=>{ L.reject=no; L.tag=c.tag; L.tape=null; L.hitT=0; L.big=0; $('#ticker').className=''; L.view.zoom=.15; INPUT.block=true; const hot=/POINT/.test(c.tag);
       $('#tag').innerHTML=`<b class="${hot?'hot':''}">${c.tag}</b><span>${c.server==='me'?'Your serve':c.server==='partner'?'Partner serving':L.sim.ent(c.server).short+' serving'}</span>`;
       L.sim.startPoint(c); this.score(); this.keys(); this.hint(L,c);
-      this.umpire(L,c); L.heat=this.heatOf(L,c); SND.hum(L.heat>=.5?0.02:.25); // the bigger the point, the quieter it gets before the serve
+      this.umpire(L,c); L.heat=this.heatOf(L,c); L.view.push=L.heat>=.5?.07:0; if(!L.dare) this.newDare(L); this.showDare(L); SND.hum(L.heat>=.5?0.02:.25); // the bigger the point, the quieter it gets before the serve
       L.pointDone=async r=>{ L.pointDone=null; const close=r.call&&Math.abs(r.call.over)<.22&&L.sim.o.challenges; await this.rest(L,close&&!r.won?2800:TAPE.worth(L,r)?900:r.how==='winner'||r.how==='ace'?1500:1050); if(!L.abort&&TAPE.worth(L,r)) await TAPE.show(L,r); while(L.review&&!L.abort) await wait(60); L.open=false; if(L.abort) return no('retired'); ok(r.won); }; });
   },
   // How much this point means to the people watching, 0 to 1. A match point at a Grand Slam is as loud as it gets.
@@ -3554,7 +3613,7 @@ const PLAY={
         const t=e.sig?e.shot:e.risk&&e.perfect?'PERFECT RISK':e.hint?`${e.timing==='HOLD'?'':e.timing+' '}Coach's shot!`:e.timing==='HOLD'?null:e.timing; if(t) V.addFx({ kind:'text',x:near.x,y:near.y,z:2.2,text:t,life:.9,color:e.sig?'#ff9d57':e.perfect||e.hint?'#ffe14a':'#fff',size:e.perfect?28:21 });
         this.foot(`${e.shot}, ${e.mph} mph`);
         if(L.o.career){ const heat=L.o.cond==='Extreme Heat'&&!skill('STA_HEAT')?1:.5, k=TIRED[SET.points]||1; G.stamina=Math.max(0,G.stamina-(heat+(e.risk?.7:0))*k); if(e.shot.startsWith('Tweener')){ G.crowd+=2; G.ps.joker+=1; } } }
-      if(m) m.longest=Math.max(m.longest,S.rally); if(S.rally===10||S.rally===16||e.shot==='Drop shot'&&S.rally>5) SND.gasp(); if(e.serve) SND.hum(.05); }
+      if(m) m.longest=Math.max(m.longest,S.rally); if(S.rally===10||S.rally===16||e.shot==='Drop shot'&&S.rally>5) SND.gasp(); if(!L.o.practice&&S.rally>=8){ SND.hum(Math.min(2.4,.3+(S.rally-7)*.16)); V.push=Math.max(V.push||0,Math.min(.08,(S.rally-7)*.01)); if(S.rally%4===0) V.addFx({ kind:'text',x:0,y:0,z:3.4,text:`${S.rally} shots!`,life:1,size:Math.min(38,20+S.rally),color:'#ffe14a' }); } if(e.serve) SND.hum(.05); }
     if(e.type==='bounce'){ if(e.n<3) SND.bounce(); const c=S.o.surface==='Clay'?'#e9a47c':S.o.surface==='Grass'?'#cfe3a0':'#dfe9f5'; V.addFx({ kind:'puff',x:e.x,y:e.y,life:.45,color:c }); if(e.n===1) V.addFx({ kind:'mark',x:e.x,y:e.y,life:2.2,color:'rgba(255,255,255,.55)' }); }
     if(e.type==='net'||e.type==='cord') SND.net();
     if(e.type==='let') V.addFx({ kind:'text',x:0,y:0,z:2.4,text:'LET',life:1.1,size:34 }), this.chair(S.serveNo===2?'Let. Second service.':'Let. First service.');
@@ -3576,11 +3635,22 @@ const PLAY={
     const called=r.call&&(r.how==='double'||r.how==='long'||r.how==='wide')&&r.call.over>-.3; if(called&&head==='OUT') head=''; // the line judge says it, in a bubble
     if(head){ const b=$('#banner'); b.className=''; void b.offsetWidth; b.innerHTML=head+(sub?`<small>${esc(sub)}</small>`:''); b.style.color=r.won?'#fff':'#ffc2b5'; b.className='on'; }
     if(r.won){ V.cheer=big?1.6:.8; SND.cheer(big||L.heat>=.5,L.heat||0); if(L.heat>=.5) V.cheer=1.6+L.heat; if(big) this.flash('rgba(255,255,255,.4)'); } else { if(team) this.flash('rgba(220,60,40,.32)'); SND.groan(L.heat||0); if(r.how==='winner'||r.how==='ace'){ V.cheer=.5+(L.heat||0); SND.cheer(false,(L.heat||0)*.6,SND.house*.55); } } SND.hum(1);
-    L.open=!!L.pointDone; this.score(); this.talk(L,r); if(r.call&&r.call.wrong&&r.won&&L.chal[1]>0&&Math.random()<.75) setTimeout(()=>this.review(1),900); else if(!r.won) this.closeCall(L);
+    this.streak(L,r,team); L.open=!!L.pointDone; this.score(); this.talk(L,r); if(r.call&&r.call.wrong&&r.won&&L.chal[1]>0&&Math.random()<.75) setTimeout(()=>this.review(1),900); else if(!r.won) this.closeCall(L);
     if(called) V.shout(r.how==='double'?'fault':'out',r.call); else if(r.how==='double') this.chair('Fault');
     if(L.pointDone) L.pointDone(r);
     function S_forced(){ return (L.lastShot.press||0)>.35; }
   },
+  // ---------- things to play for ---------- three points in a row and you are on fire. A dare is a small extra goal in every set.
+  streak(L,r,team){ const m=L.match, S=L.sim; if(!m) return; L.run=r.won?Math.max(0,L.run||0)+1:Math.min(0,L.run||0)-1;
+    if(L.run>=3&&L.run%3===0){ S.sigMeter=Math.min(1,S.sigMeter+.25); L.view.cheer=1.8; SND.cheer(true,.4); L.view.addFx({ kind:'text',x:S.me.x,y:S.me.y,z:2.9,text:L.run>=6?'UNSTOPPABLE':'ON FIRE',life:1.6,size:34,color:'#ff9d57' }); this.foot(`${L.run} points in a row. Signature meter up.`); }
+    else if(L.run===-3) this.foot(`${L.o.opp.name.split(' ').pop()} has won three in a row. Take your time, change something.`);
+    if(L.plan==='attack') m.momentum=clamp(m.momentum+(r.won&&(r.how==='winner'||r.how==='ace')?1:!r.won&&r.by==='me'?-1:0),-10,10); if(L.plan==='crowd'&&r.won) SND.cheer(true,.3);
+    const d=L.dare; if(d&&!d.done&&r.won&&(r.by==='me'||d.any)&&d.test(r,L)){ d.n++; if(d.n>=d.need){ d.done=true; const pay=L.o.career?Math.round(40+40*(L.view.info.level||0)**2):0; S.sigMeter=1; if(pay){ G.money+=pay; G.crowd+=5; G.hype=Math.min(100,(G.hype||0)+2); } L.view.addFx({ kind:'text',x:0,y:-2,z:3.6,text:'DARE DONE',life:2,size:40,color:'#e2f03d' }); L.view.cheer=2; this.foot(`Dare done: signature shot ready${pay?`, +${cash(pay)}, +5 crowd`:''}.`); SND.cheer(true,.6); } this.showDare(L); } },
+  newDare(L){ if(!L.match||L.o.practice) return; const D=[['Win a point at the net',1,(r,L)=>Math.abs(L.sim.me.y)<6.5],['Win 2 points with a slice or drop shot',2,(r,L)=>/slice|drop/i.test(r.shot||(L.lastShot&&L.lastShot.shot)||'')],['Win a rally of 10 shots',1,r=>r.rally>=10,1],['Hit 2 winners',2,r=>r.how==='winner'],['Hit an ace',1,r=>r.how==='ace'],['Win a point with a risk shot',1,(r,L)=>L.lastShot&&L.lastShot.risk,1],['Win a big point (break, set or tie-break)',1,(r,L)=>/BREAK|SET|MATCH|TIE/.test(L.tag||''),1],['Win 4 points in a row',1,(r,L)=>L.run>=4,1]].filter(d=>d[0]!==L.lastDare); const d=D[rnd(D.length)]; L.lastDare=d[0]; L.dare={ text:d[0],need:d[1],test:d[2],any:!!d[3],n:0,done:false }; },
+  showDare(L){ let el=$('#dare'); if(!el){ el=document.createElement('div'); el.id='dare'; $('#play').append(el); } const d=L.dare; el.hidden=!d||SET.dares===false; if(d) el.innerHTML=`<b>${d.done?'Done':'Dare'}</b>${esc(d.text)}${d.need>1?` <i>${d.n}/${d.need}</i>`:''}`; el.classList.toggle('ok',!!d&&d.done); },
+  // The coach asks how you want to play. It really changes the next set.
+  async gamePlan(L,head,text){ if(!L.o.career||L.o.auto) return; L.paused=true; const i=await ask(`<h2>${head}</h2><p>${text}</p><p class="soft small">How do you want to play this set?</p>${picks([['Attack','+4 on every shot. Winners give extra momentum, your own mistakes cost extra'],['Be patient','+30% energy now, and you lose no momentum from before'],['Get the crowd in','Half a signature meter now, +6 crowd, louder stands']])}`); L.paused=false; L.last=0; INPUT.reset();
+    const o=L.sim.o; o.plainTotal=o.plainTotal||o.myTotal; L.plan=['attack','patient','crowd'][i]||'patient'; o.myTotal=L.plan==='attack'?(...a)=>o.plainTotal(...a)+4:o.plainTotal; if(L.plan==='patient'){ L.sim.me.energy=Math.min(1,L.sim.me.energy+.3); L.match.momentum=Math.max(0,L.match.momentum); } if(L.plan==='crowd'){ L.sim.sigMeter=Math.min(1,L.sim.sigMeter+.5); G.crowd+=6; L.view.cheer=2; SND.cheer(true,.8); } this.meters(); },
   // Big points make people talk: you, or the man on the other side
   talk(L,r){ const hot=/POINT|TIEBREAK/.test(L.tag||''), me=r.won?Math.random()<.6:Math.random()<.35; if(!L.match||L.o.partner||Math.random()>(hot?(isBig(L.o.opp)?.95:.75):(isBig(L.o.opp)?.30:.16))) return; const p=me?L.sim.me:L.sim.ent('opp'), t=()=>{ if(this.live!==L||L.review) return; const st=!me&&!r.won&&STAR_TALK[L.o.opp.name], w=st&&Math.random()<.6?st.court[rnd(st.court.length)]:VOICE.court(me?G.nation:L.o.opp.nation,me?r.won:!r.won); L.view.addFx({ kind:'text',x:p.x,y:p.y,z:2.5,text:w,life:1.4,size:me?24:19,color:'#fff' }); }; setTimeout(t,420); },
   flash(c){ const f=$('#flash'); f.style.background=c; f.animate([{opacity:1},{opacity:0}],{duration:520}); },
@@ -3589,7 +3659,7 @@ const PLAY={
     if(t) k.innerHTML=`<div>${t}</div>`; else { const [a,b]=m.tb||pointText(m.p[0],m.p[1]); k.innerHTML=`<div>Routine points</div><b>${a} - ${b}</b><div>${m.g[0]}-${m.g[1]} in the set</div>`; }
     this.score(); await this.rest(L,ms||(big?850:170)); while(L.paused&&!L.abort) await wait(100); if(L.abort) throw 'retired';
   },
-  async setBreak(w,s){ if(this.live) this.live.chal=[3,3]; await this.ticker(`${w?'You win the set':'Set lost'}<br><b>${s[0]}-${s[1]}</b>`,true,1700); },
+  async setBreak(w,s){ if(this.live) this.live.chal=[3,3]; await this.ticker(`${w?'You win the set':'Set lost'}<br><b>${s[0]}-${s[1]}</b>`,true,1700); const L=this.live; if(!L) return; L.dare=null; const c=G.coaches&&G.coaches[0]?esc(G.coaches[0].name):'Coach Rivera', st=L.match.stats; await this.gamePlan(L,w?'One set up':'One set down',`${c}: "${w?(st.errors>st.winners?'You won it, but you gave him too many. Do not relax.':'He has no answer yet. Keep your feet moving.'):(st.errors>st.oppWinners?'He is not beating you. You are beating you.':'He played well. So change something.')}"`); },
   score(){
     const L=this.live, m=L&&L.match; if(!m) return; const pt=m.tb||pointText(m.p[0],m.p[1]), o=L.o.opp;
     const l=(i,n,nat)=>`<div class="l"><i class="${(m.serveMe?0:1)===i?'s':''}"></i><span>${flag(nat)} ${esc(n)}</span><span class="sets num">${m.done.map(s=>`<span>${s[i]}</span>`).join('')}<b>${m.g[i]}</b></span><span class="pt num">${pt[i]}</span></div>`;
@@ -3878,10 +3948,11 @@ const pays=n=>{ G.money+=n; }, ps=k=>{ G.ps[k]+=6; };
 const START_LINES={ // your backstory decides the first scene
   'Varsity Standout':'Three years as captain of the school team, and now you are leaving before the last bus trip.','European Academy Prodigy':'Eleven courts, one dormitory, and a coach who timed your breakfast. The academy says you are ready.','Municipal Park Underdog':'You learned on a public court with a torn net and one good ball.',
   'NCAA Champion':'You still have the college trophy in a cardboard box. The tour does not care about college.','Family Tennis Legacy':'Your surname is painted on the wall of your home club. People expect things from it.','Junior Grand Slam Champ':'You won a junior Slam. Half the players who did that are selling insurance now.',
-  'Red-Clay Specialist':'There is still red dust in the seams of your bag. You grew up sliding.','Former Top-10 Hitting Partner':'For two years you warmed up a top-ten player, then watched him walk out without you.','Stringer & Equipment Apprentice':'You have strung ten thousand rackets for other people. Tonight you strung your own.','Track Sprinter Crossover':'You ran the 200 metres. Then somebody lent you a racket.' };
+  'Red-Clay Specialist':'There is still red dust in the seams of your bag. You grew up sliding.','Former Top-10 Hitting Partner':'For two years you warmed up a top-ten player, then watched him walk out without you.','Stringer & Equipment Apprentice':'You have strung ten thousand rackets for other people. Tonight you strung your own.','Comeback Star':'You were number nine in the world. Then the knee went, twice. For fourteen months nobody rang.','Returning Veteran':'Twelve years on tour, then two years on a sofa. Tomorrow you go back.','Late Bloomer':'You handed back the keys of the delivery van this afternoon.','Fearless Upstart':'You are sixteen. Almost nobody in the world has a worse ranking than you.',
+  'Track Sprinter Crossover':'You ran the 200 metres. Then somebody lent you a racket.' };
 
 const CHAPTERS=[
-  { id:'start',title:'The kitchen table',hint:'Turn pro',at:'start',when:()=>true, scene:()=>({ set:'home',place:'Home, the night before',cast:[you([-.75,0],62,'stand'),mum([.75,.1],-62,'stand')],lines:[[null,START_LINES[G.origin]||'Tomorrow you turn pro.',{cam:'wide'}],['mum','You packed four shirts and no socks.'],['me','I am ranked number eight hundred and something. Nobody will look at my socks.'],['mum',`Then tell me one thing before you go. Why are you doing this, ${G.first}?`]],
+  { id:'start',title:'The kitchen table',hint:'Turn pro',at:'start',when:()=>true, scene:()=>({ set:'home',place:'Home, the night before',cast:[you([-.75,0],62,'stand'),mum([.75,.1],-62,'stand')],lines:[[null,START_LINES[G.origin]||'Tomorrow you turn pro.',{cam:'wide'}],['mum','You packed four shirts and no socks.'],['me',`I am ranked number ${G.rank}. Nobody will look at my socks.`],['mum',`Then tell me one thing before you go. Why are you doing this, ${G.first}?`]],
     opts:[['"To win a Grand Slam."','+3 power, +10 hype',()=>{ up('power',3); up('hype',10); G.choices.why='slam'; }],['"Because I love hitting a tennis ball."','+3 reflexes, +8 crowd',()=>{ up('reflexes',3); up('crowd',8); G.choices.why='love'; }],['"To pay you back for all of it."','+3 stamina, +8 respect',()=>{ up('stamina',0); G.st.stamina+=3; up('respect',8); capStats(); G.choices.why='family'; }]] }) },
   { id:'agent',title:'One page, one signature',hint:'Turn pro',at:'start',when:()=>true, scene:()=>({ set:'office',desk:true,place:agent().agency,cast:[cAgent([-.72,0],55,'sit'),you([.72,0],-55,'sit')],lines:[['agent',`${G.first}. Sit. I have seen your tape.`,{cam:'wide'}],['me','All of it?'],['agent',`Enough. I take ${Math.round(agent().fee*100)} percent, and I tell you the truth even when it is boring. Nobody is going to ring for you. Not this year. You win first, then they ring.`],['agent','And when they do, what do I tell them you are?']],
     opts:[['"A worker."','+8 respect, +4 with every brand',()=>{ up('respect',8); boostAll(4); ps('gentleman'); }],['"A show."','+12 crowd, +8 hype',()=>{ up('crowd',12); up('hype',8); ps('joker'); }],['"A problem for everybody else."','+16 hype',()=>{ up('hype',16); ps('maverick'); }]] }) },
@@ -4125,7 +4196,7 @@ async function podiumScene(e,m){ const c=countryName(G.nation); await CUT.play({
 const captain=(at,face,act)=>({ id:'cap',name:'The captain',look:casual('Captain Rowe','#7a2230',{ hair:'#8f949a' }),at,face,act }), team=()=>countryName(G.nation), duo=c=>!!(c&&c.e&&c.e.doubles), withTheo=c=>duo(c)&&c.e.partner&&c.e.partner.name==='Theo Marsh';
 CHAPTERS.push(...[
   // ---- the beginning: nobody is waiting for you
-  { id:'week1',title:'No name on the list',hint:'Turn pro',at:'start',when:()=>true, scene:()=>({ set:'street',place:'The gate of a Futures tournament, 7 am',cast:[{ id:'gate',name:'Tournament desk',look:casual('Desk Norma','#3c7a68',{ cut:'shoulder' }),at:[-.75,0],face:55,act:'cross' },you([.75,0],-55,'bag',{ prop:{ type:'bag',c:[outfitBag()] } })],lines:[['gate','Name?',{cam:'wide'}],['me',`${G.last}. ${G.first} ${G.last}.`],['gate',`You are not on my list. Are you a ball kid?`],['me','I am a player.'],['gate','Ranking?'],['me',`Number ${G.rank}.`],['gate','In the world, or in this car park?'],[null,'No sponsor, no coach, one racket and a towel from home. Everything you get from here, you win yourself.',{cam:'me'}]],
+  { id:'week1',title:'No name on the list',hint:'Turn pro',at:'start',when:()=>true, scene:()=>({ set:'street',place:'The gate of a Futures tournament, 7 am',cast:[{ id:'gate',name:'Tournament desk',look:casual('Desk Norma','#3c7a68',{ cut:'shoulder' }),at:[-.75,0],face:55,act:'cross' },you([.75,0],-55,'bag',{ prop:{ type:'bag',c:[outfitBag()] } })],lines:[['gate','Name?',{cam:'wide'}],['me',`${G.last}. ${G.first} ${G.last}.`],...(['Comeback Star','Returning Veteran'].includes(G.origin)?[['gate','I know that name. Did you not retire?'],['me','I tried. I was bad at it.']]:[['gate','You are not on my list. Are you a ball kid?'],['me','I am a player.']]),['gate','Ranking?'],['me',`Number ${G.rank}.`],['gate','In the world, or in this car park?'],[null,'No sponsor, no coach, one racket and a towel from home. Whatever you were before, everything you get from here you win yourself.',{cam:'me'}]],
     opts:[['Laugh with her','+4 crowd',()=>{ up('crowd',4); ps('joker'); }],['"Remember the name."','+4 hype',()=>{ up('hype',4); ps('maverick'); }],['Say thank you and find court 9','+2 speed',()=>{ up('speed',2); ps('gentleman'); }]] }) },
   { id:'shoes',title:'Glue',hint:'A month on the small tour',at:'week',when:()=>G.totalWeeks>=5&&!sponsorsNow().length, scene:()=>({ set:'locker',place:'Changing room, no hot water',cast:[you([-.65,0],35,'down'),coach([.8,.1],-52,'hips')],lines:[['coach','What is that smell?',{cam:'wide'}],['me','Glue. My left shoe opened on Tuesday.'],['coach','You played two matches in it.'],['me',`New ones cost more than I won. I have ${cash(G.money)}.`]],
     opts:[['Glue it again and play','+3 stamina skill',()=>{ G.st.stamina+=3; capStats(); }],['Swap shoes with a player who is going home','+2 speed, +3 respect',()=>{ up('speed',2); up('respect',3); }]] }) },
@@ -4162,6 +4233,95 @@ CHAPTERS.push(...[
     opts:[['Stick in the next pin together','She moves closer',()=>bond('mum',14)],['Ask what the empty part of the map is','+3 power. "That is where the big ones are."',()=>up('power',3)]] }) },
 ].map(c=>({ ...c })));
 function wayInLabel(e){ return e.way||wayIn(e); }
+</script>
+<script>
+// ============================================================================
+// A PLAYER'S LIFE - the decisions a real tour player has to make: play hurt or rest, change your serve, who you stand up for, who you become.
+// Every first chapter sets something in G.choices, and later chapters open (or stay shut) because of it. All people and words here are made up.
+// ============================================================================
+const isFrom=(...n)=>n.includes(G.origin), hurtFor=(name,weeks)=>{ G.injury={ type:name,weeks }; if(G.event){ G.event=null; G.round=1; G.nextOpp=null; } };
+const kid=(at,face,act,x={})=>({ id:'kid',name:'Milo Brandt',look:casual('Milo Brandt','#e2b53d',{ skin:SKINS[1],hair:HAIRS[2],cut:'curls',cm:168 }),at,face,act,...x });
+const boxer=(id,name,at,face,act,shirt='#3c7a68')=>({ id,name,look:casual(name,shirt),at,face,act });
+CHAPTERS.push(...[
+  // ---- your wrist
+  { id:'wrist1',title:'The left side of the wrist',hint:'Six weeks on tour',path:()=>true,when:()=>G.totalWeeks>=6, scene:()=>({ set:'clinic',place:'A physio table behind court 3',cast:[doctor([-.7,0],52,'hold'),you([.7,0],-50,'stand')],lines:[['doc','Does it hurt when I press here?',{cam:'wide'}],['me','No.'],['doc','You have stopped breathing.'],['me','It hurts a bit.'],['doc','Two weeks off, and it goes away. Or you play, and we find out. I cannot decide that for you. I only write it down.']],
+    opts:[O('Take the two weeks','You cannot play for 2 weeks',{ bond:{ coach:8 },set:{ wrist:'rest' } },()=>hurtFor('Sore wrist',2)),O('Tape it and play','+4 power now. You may pay later',{ up:{ power:4 },bond:{ coach:-8 },set:{ wrist:'play' } }),O('Play, but slice every backhand','+2 speed, -2 backhand',{ up:{ speed:2,backhand:-2 },set:{ wrist:'slice' } })] }) },
+  { id:'wrist2a',title:'The picture on the light box',path:()=>chose('wrist','play'),when:()=>since('wrist1',7), scene:()=>({ set:'clinic',place:'A real hospital this time',cast:[doctor([-.7,0],52,'point'),you([.7,0],-50,'down')],lines:[['doc','This white line should not be there.',{cam:'wide'}],['me','How long?'],['doc','Four weeks. If you had come in the spring, two.'],['me','I did come in the spring.'],['doc','Yes. I wrote that down too.']],
+    opts:[O('Four weeks. All of them.','You cannot play for 4 weeks. +4 stamina skill',{ bond:{ coach:10,mum:6 },set:{ wrist:'healed' } },()=>{ hurtFor('Wrist fracture',4); G.st.stamina+=4; capStats(); }),O('Two weeks and a harder tape','You cannot play for 2 weeks. -4 backhand',{ up:{ backhand:-4,hype:6 },set:{ wrist:'scar' } },()=>hurtFor('Wrist fracture',2))] }) },
+  { id:'wrist2b',title:'Nothing hurts',path:()=>chose('wrist','rest','slice'),when:()=>since('wrist1',9), scene:()=>({ set:'gym',place:'The gym, Monday',cast:[coach([-.7,.1],50,'cross'),you([.7,0],-52,'stand')],lines:[['coach','When did you last think about your wrist?',{cam:'wide'}],['me','... I had forgotten I had one.'],['coach',G.choices.wrist==='slice'?'And you learned to slice. By accident. That is how I learned everything.':'You gave up two weeks and got a career back. Nobody will ever write an article about it.']],
+    opts:[O('Hit a hundred backhands','+4 backhand',{ up:{ backhand:4 },bond:{ coach:6 },set:{ wrist:'healed' } }),O('Send the doctor a postcard','+8 respect',{ up:{ respect:8 },set:{ wrist:'healed' } })] }) },
+  { id:'wrist3',title:'He is holding his wrist',path:()=>chose('wrist','healed','scar'),when:()=>(since('wrist2a',16)||since('wrist2b',16)), scene:()=>({ set:'locker',place:'Changing room, a junior event next door',cast:[kid([-.65,0],40,'hurt'),you([.7,0],-50,'stand')],lines:[['kid','It is fine. It only hurts when I play.',{cam:'wide'}],['me',G.choices.wrist==='scar'?'I said that once. I still cannot open a jar of jam.':'I said that once. Then I said it to a doctor.'],['kid','There is a man here from an academy. He is only here today.']],
+    opts:[O('Walk him to the physio yourself','+10 respect',{ up:{ respect:10 },bond:{ mum:4 },set:{ kid:'saved' },ps:'gentleman' }),O('"Your wrist, your choice."','+2 power',{ up:{ power:2 },set:{ kid:'alone' } }),O('Talk to the man from the academy','+8 crowd. He comes back tomorrow',{ up:{ crowd:8 },set:{ kid:'saved' } })] }) },
+  { id:'kid2',title:'Milo Brandt, seventeen',path:()=>chose('kid','saved','alone'),when:()=>since('wrist3',20), scene:()=>{ const s=chose('kid','saved'); return { set:'testcourt',place:'Practice court 1',cast:[kid([-.75,0],55,s?'pump':'cross',{ racket:true }),you([.75,0],-55,'stand',{ racket:true })],lines:s?[['kid','I am in the draw. The real one! I got a card for it with my name on.',{cam:'wide'}],['me','Then why are you practising with me?'],['kid','Because you are the one who carried my bag to the doctor. I tell everybody that.']]:[['kid','I had to stop for a year. My wrist.',{cam:'wide'}],['me','I remember.'],['kid','You told me it was my choice. It was. I just wish somebody had made it for me.']],
+      opts:s?[O('Hit with him all week','+4 reflexes, +10 crowd',{ up:{ reflexes:4,crowd:10 } }),O('Ask him to play doubles one day','+3 volley, +6 respect',{ up:{ volley:3,respect:6 } })]:[O('Say sorry, and mean it','+12 respect',{ up:{ respect:12 },bond:{ mum:4 },set:{ kid:'saved' } }),O('"You were right to stop."','+6 respect',{ up:{ respect:6 } }),O('Pay for his coach this year','-$6,000, +20 respect',{ pay:-6000,up:{ respect:20,crowd:8 },set:{ kid:'saved' } })] }; } },
+  // ---- change the thing that got you here
+  { id:'serve1',title:'Everything you know about serving',hint:'Eleven weeks on tour',path:()=>true,when:()=>G.totalWeeks>=11, scene:()=>({ set:'testcourt',place:'Practice court 9, nobody watching',cast:[coach([-.75,0],55,'talk'),you([.75,.1],-52,'stand',{ racket:true })],lines:[['coach','I want to take your serve apart.',{cam:'wide'}],['me','It is my best shot.'],['coach','It is your best shot at number five hundred. At number fifty it is a present. You will be worse for two months. Then you will be better for ten years.'],['me','And if it does not work?'],['coach','Then you will have two bad months, and a coach to blame.']],
+    opts:[O('Take it apart','-4 serve for now',{ up:{ serve:-4 },bond:{ coach:14 },set:{ serve:'new' } }),O('Change only the toss','+2 serve',{ up:{ serve:2 },bond:{ coach:3 },set:{ serve:'half' } }),O('"It stays the way it is."','+3 power, +5 hype',{ up:{ power:3,hype:5 },bond:{ coach:-12 },set:{ serve:'old' } })] }) },
+  { id:'serve2a',title:'The sound of it',path:()=>chose('serve','new'),when:()=>since('serve1',10), scene:()=>({ set:'testcourt',place:'Practice court 9, nine weeks later',cast:[you([-.6,0],30,'pump',{ racket:true }),coach([.8,.1],-50,'hips')],lines:[['me','Did you hear that one?',{cam:'wide'}],['coach','They heard it in the car park.'],['me','I hated you for eight weeks.'],['coach','I know. I have the text messages.']],
+    opts:[O('Hit fifty more','+10 serve',{ up:{ serve:10 },bond:{ coach:10 } }),O('Say thank you. Once.','+8 serve, he will remember it',{ up:{ serve:8 },bond:{ coach:14 } }),O('Buy him dinner','-$200, +8 serve',{ pay:-200,up:{ serve:8 },bond:{ coach:18 } })] }) },
+  { id:'serve2b',title:'They have started standing closer',path:()=>chose('serve','old','half'),when:()=>since('serve1',14), scene:()=>({ set:'office',desk:true,place:'A dark room with a big screen',cast:[coach([-.72,0],55,'point'),you([.72,0],-55,'sit')],lines:[['coach','Look where he stands when you serve. In March, there. In July, here. Now he is nearly in the front row.',{cam:'wide'}],['me','They have all worked me out.'],['coach','Everybody gets worked out. That is when it starts.']],
+    opts:[O('"All right. Take it apart."','+5 serve, -20 energy',{ up:{ serve:5,stamina:-20 },bond:{ coach:14 } }),O('Learn to win the next ball instead','+4 forehand',{ up:{ forehand:4 },bond:{ coach:4 } })] }) },
+  // ---- an honest point
+  { id:'call1',title:'The ball was out',hint:'Win a close match',path:()=>true,at:'match',when:c=>c.won&&G.totalWeeks>=4&&c.e&&!c.e.doubles&&G.wins>=6, scene:c=>({ ...roomOf(c.e),set:'court',place:c.e.name,surface:c.e.surface,cast:[proCast(c.opp.name,[-.85,.1],60,'hips',{ racket:true }),you([.8,0],-56,'stand',{ racket:true })],lines:[[null,'You think about one ball at 4-4. You saw a gap between it and the line. The umpire did not. Nobody else will ever know.',{cam:'me'}],['pro','That one at four all. It was in, yes? I could not see from my side.']],
+    opts:[O('"It was out. I should have said so."','+18 respect',{ up:{ respect:18 },set:{ call:'told' },ps:'gentleman' }),O('"The umpire called it in."','+3 reflexes',{ up:{ reflexes:3 },set:{ call:'silent' },ps:'iceman' }),O('"It was in by a mile."','+8 hype',{ up:{ hype:8,respect:-6 },set:{ call:'lied' },ps:'maverick' })] }) },
+  { id:'call2',title:'Four all, again',path:()=>chose('call','told','silent','lied'),at:'match',when:c=>since('call1',14)&&c.e&&!c.e.doubles, scene:c=>{ const told=chose('call','told'); return { ...roomOf(c.e),set:'court',place:c.e.name,surface:c.e.surface,cast:[proCast(c.opp.name,[-.8,0],60,'stand',{ racket:true }),you([.8,0],-56,'stand',{ racket:true })],lines:told?[['pro','Your ball in the second set. I told the umpire it touched the line. He had it out.',{cam:'wide'}],['me','Why did you do that?'],['pro','Because of what you did in the spring. People talk about it. Did you not know?']]:[['pro','Somebody filmed that match in the spring. The ball at four all. It is everywhere.',{cam:'wide'}],['me','The umpire called it.'],['pro','Yes. That is what everybody says you said.']],
+      opts:told?[O('Shake his hand for a long time','+15 respect, +15 crowd',{ up:{ respect:15,crowd:15 } }),O('"Then we are even."','+3 reflexes, +6 crowd',{ up:{ reflexes:3,crowd:6 } })]:[O('Say sorry in public','+16 respect',{ up:{ respect:16 },set:{ call:'told' } }),O('Let them boo','+15 hype, -10 crowd, +3 power',{ up:{ hype:15,crowd:-10,power:3 },ps:'maverick' })] }; } },
+  // ---- who do you stand up for?
+  { id:'vote1',title:'Forty chairs in a basement',hint:'Reach the top 400, after ten weeks',path:()=>true,when:()=>G.rank<=400&&G.totalWeeks>=10, scene:()=>({ set:'lounge',night:true,place:'A hotel basement, a secret meeting',cast:[boxer('rep','Dario Voss',[-.75,0],52,'talk','#5b3a7a'),you([.75,0],-52,'cross')],lines:[['rep','Outside the top two hundred, most of us lose money every year. You know. You slept in a car.',{cam:'wide'}],['rep','We want the small tournaments to pay more. If they say no, we do not play. All of us. For one week.'],['me','And the big names?'],['rep','They are not coming to a basement. That is why I am asking you.']],
+    opts:[O('Sign the paper','+15 respect. The tournaments will not like it',{ up:{ respect:15 },bond:{ agent:-10,theo:12 },set:{ vote:'yes' } }),O('"I will talk to the big names."','+8 respect, +6 hype',{ up:{ respect:8,hype:6 },bond:{ rival:6 },set:{ vote:'talk' } }),O('"I cannot afford a week off."','+$1,500 from the next event',{ pay:1500,bond:{ theo:-14 },set:{ vote:'no' } })] }) },
+  { id:'vote2',title:'Page one',path:()=>chose('vote','yes','talk','no'),when:()=>since('vote1',10), scene:()=>{ const v=G.choices.vote; return { set:v==='no'?'locker':'press',flash:v!=='no',place:v==='no'?'A quiet changing room':'Media room, completely full',cast:v==='no'?[you([-.65,0],40,'down'),boxer('rep','Dario Voss',[.75,0],-52,'cross','#5b3a7a')]:[you([0,0],0,'sit')],lines:v==='no'?[['rep','They said yes. The small tournaments pay more from next month.',{cam:'wide'}],['me','That is good.'],['rep','It is. You will get the money too. That is how it works.']]:[[null,'They said yes. The small tournaments will pay more. Somebody asks who began it.',{cam:'me'}],['me',v==='yes'?'Forty people in a basement. I only brought a pen.':'I rang the three most famous people I know. Two of them rang back.']],
+      opts:v==='no'?[O('Give your share to the ones who signed','-$3,000, +20 respect',{ pay:-3000,up:{ respect:20 },bond:{ theo:16 } }),O('Sign the next one','+8 respect',{ up:{ respect:8 },bond:{ theo:8 } }),O('Say thank you and take it','+$2,000',{ pay:2000,up:{ respect:-6 } })]:[O('Read out all forty names','+18 crowd, +14 respect',{ up:{ crowd:18,respect:14 },bond:{ theo:10 } }),O('Take the credit','+20 hype',{ up:{ hype:20,respect:-8 },bond:{ theo:-10 },ps:'maverick' }),O('Stand for player council','+10 with every brand, -10 energy',{ up:{ respect:10,stamina:-10 },set:{ council:true } },()=>boostAll(10))] }; } },
+  // ---- thirty seconds of video
+  { id:'clip1',title:'Eleven million people',hint:'Lose a match after sixteen weeks',path:()=>true,when:()=>G.totalWeeks>=16&&G.lossRun>=1, scene:()=>({ set:'plane',place:'Row 27',cast:[you([-.55,0],38,'sit'),boxer('fan','The man in 27B',[.6,.1],-38,'sit','#7d4f3a')],lines:[['fan','Excuse me. Is this you?',{cam:'wide'}],[null,'Thirty seconds of video. You sit on the bench and talk to a banana for a very long time. Eleven million people have watched it.'],['fan','What did the banana say?']],
+    opts:[O('Post a photo with a banana','+18 crowd',{ up:{ crowd:18 },set:{ clip:'joke' },ps:'joker' }),O('Explain it: you talk to yourself to stay calm','+10 respect',{ up:{ respect:10 },set:{ clip:'true' },ps:'gentleman' }),O('Turn off your phone for a month','+3 reflexes, full energy',{ up:{ reflexes:3 },set:{ clip:'off' } },()=>{ G.stamina=100; })] }) },
+  { id:'clip2',title:'Row four is full of bananas',path:()=>chose('clip','joke','true','off'),at:'enter',when:c=>since('clip1',8)&&!c.e.doubles, scene:c=>{ const k=G.choices.clip; return { ...roomOf(c.e),set:k==='off'?'street':'court',place:c.e.name,surface:c.e.surface,cheer:k==='joke',cast:k==='off'?[theoOrMum([-.7,0],50),you([.7,0],-50,'stand')]:[boxer('fan','A girl in the front row',[-.75,0],52,k==='joke'?'pump':'stand','#e2b53d'),you([.75,0],-50,'stand')],lines:k==='joke'?[['fan','We all brought one!',{cam:'wide'}],['me','There are two hundred bananas in this stadium.'],['fan','Will you talk to mine?']]:k==='true'?[['fan','I talk to myself before exams now. Out loud. My teacher asked if I was all right.',{cam:'wide'}],['me','What did you say?'],['fan','That a tennis player does it.']]:[[null,'Your phone has been in a drawer for a month. Eight hundred messages. You read the first three and put it back.',{cam:'me'}],['me','I slept nine hours. I had forgotten that you could.']],
+      opts:k==='off'?[O('Leave it in the drawer','+4 reflexes',{ up:{ reflexes:4 } }),O('Answer the ones from home','+6 respect',{ bond:{ mum:12,theo:8 },up:{ respect:6 } })]:[O('Do it. Properly.','+16 crowd',{ up:{ crowd:16 },ps:'joker' }),O('Sign it and get ready to play','+6 crowd, +3 serve',{ up:{ crowd:6,serve:3 } })] }; } },
+  // ---- the night before
+  { id:'night1',title:'3:12 in the morning',hint:'Reach a final',path:()=>true,at:'match',when:c=>c.won&&!c.champion&&G.event&&G.round===G.event.rounds&&!G.event.doubles, scene:c=>({ set:'home',night:true,place:'A hotel room, the night before the final',cast:[you([0,0],8,'down')],lines:[['me','I have won the final nine times since midnight. I have lost it eleven times.'],['me','The ceiling has forty-two tiles. One of them is not straight.'],['me','I could ring somebody. I could go for a run. I could just lie here and be afraid.']],
+    opts:[O('Ring home','+15 energy',{ up:{ stamina:15 },bond:{ mum:10 },set:{ night:'home' } }),O('Go down and hit against a wall','+3 forehand, -8 energy',{ up:{ forehand:3,stamina:-8 },set:{ night:'wall' } }),O('Lie there and let it come','+4 reflexes',{ up:{ reflexes:4 },set:{ night:'still' },ps:'iceman' })] }) },
+  // ---- one big cheque
+  { id:'cheque1',title:'More money than your street',hint:'Have $60,000 in the bank',path:()=>true,when:()=>G.money>=60000, scene:()=>({ set:'office',desk:true,place:'A bank with a carpet',cast:[boxer('bank','Mr. Lindqvist',[-.72,0],55,'sit','#26354a'),you([.72,0],-55,'sit')],lines:[['bank','Most players who sit in that chair have nothing left five years after they stop.',{cam:'wide'}],['me','What do they do with it?'],['bank','Cars. Cousins. A restaurant, always a restaurant. What would you like to do with yours?']],
+    opts:[O('Put half away and forget it','-$25,000 now. It comes back bigger',{ pay:-25000,set:{ cheque:'saved' } }),O('Open a restaurant with Theo','-$30,000. Who knows?',{ pay:-30000,bond:{ theo:14 },set:{ cheque:'food' } }),O('Leave it in the bank','+6 respect. Nothing happens, which is the point',{ up:{ respect:6 } }),O('Buy the car','-$40,000, +25 hype',{ pay:-40000,up:{ hype:25 },set:{ cheque:'car' } }),O('Hire your own physio for a year','-$20,000, +6 stamina skill, +3 speed',{ pay:-20000,up:{ speed:3 },set:{ cheque:'body' } },()=>{ G.st.stamina+=6; capStats(); })] }) },
+  { id:'cheque2',title:'What became of the money',path:()=>chose('cheque','saved','food','car','body'),when:()=>since('cheque1',24), scene:()=>{ const k=G.choices.cheque; return { set:{ saved:'office',food:'restaurant',car:'street',body:'gym' }[k],desk:k==='saved',place:{ saved:'The bank with the carpet',food:'"Marsh and Friend", a Tuesday',car:'A petrol station at night',body:'Your gym' }[k],cast:[k==='saved'?boxer('x','Mr. Lindqvist',[-.72,0],55,'sit','#26354a'):k==='food'?theo([-.7,0],52,'hold',{ id:'x' }):k==='car'?boxer('x','A mechanic',[-.7,0],52,'hips','#2f4858'):{ ...doctor([-.7,0],52,'stand'),id:'x' },you([.7,0],-52,k==='saved'?'sit':'stand')],lines:{ saved:[['x','Twenty-five thousand. It is forty now. You forgot about it. That is the trick.',{cam:'wide'}]],food:[['x','We are full! On a Tuesday! They come for the soup. Nobody has asked about tennis once.',{cam:'wide'}],['me','I love it here.']],car:[['x','It is a beautiful car. It was not made for roads. Or rain. Or petrol.',{cam:'wide'}],['me','What is it worth now?'],['x','To me? Eleven thousand.']],body:[['x','Forty-one matches and not one day in my clinic. I am losing money on you.',{cam:'wide'}],['me','That is the nicest thing a doctor has ever said to me.']] }[k],
+      opts:k==='saved'?[O('Take it out','+$40,000',{ pay:40000 }),O('Leave half of it','+$20,000, +6 respect',{ pay:20000,up:{ respect:6 } })]:k==='food'?[O('Take your share','+$45,000',{ pay:45000,bond:{ theo:6 } }),O('Give your share to Theo','He cannot speak',{ bond:{ theo:40 },up:{ respect:10 } })]:k==='car'?[O('Sell it','+$11,000',{ pay:11000 }),O('Give it away for charity','+20 crowd, +15 respect',{ up:{ crowd:20,respect:15 } })]:[O('Keep her on','-$10,000, +5 stamina skill',{ pay:-10000 },()=>{ G.st.stamina+=5; capStats(); }),O('Thank her, and carry on alone','+3 speed',{ up:{ speed:3 } }),O('Ask her to teach you what she knows','+3 stamina skill, -10 energy',{ up:{ stamina:-10 } },()=>{ G.st.stamina+=3; capStats(); })] }; } },
+  // ---- if you came back from an injury
+  { id:'back1',title:'The scar',path:()=>isFrom('Comeback Star','Returning Veteran'),when:()=>G.totalWeeks>=3, scene:()=>({ set:'locker',place:'A changing room you have never been in before',cast:[boxer('x','A young player',[-.75,0],55,'stand','#3f7d46'),you([.7,0],-50,'stand')],lines:[['x','Is it really you? I had your poster. Over my bed. Is that weird?',{cam:'wide'}],['me','What are you doing here?'],['x','Playing you. Second match on court 7. What are YOU doing here?']],
+    opts:[O('"The same as you."','+12 respect',{ up:{ respect:12 },set:{ back:'humble' },ps:'gentleman' }),O('"Passing through."','+10 hype, +3 power',{ up:{ hype:10,power:3 },set:{ back:'proud' },ps:'maverick' }),O('Sign the poster','+12 crowd',{ up:{ crowd:12 },set:{ back:'humble' } })] }) },
+  { id:'back2',title:'Your old seat',path:()=>chose('back','humble','proud'),when:()=>since('back1',14), scene:()=>({ set:'restaurant',place:'A players\' restaurant, table by the window',cast:[viktor([-.72,0],52,'sit'),you([.72,0],-52,'sit')],lines:[['vik','They used to keep this table for you.',{cam:'wide'}],['me','They asked me for my name at the door. I spelled it.'],['vik','I came back once as well. The knee was the easy part. The hard part is being patient with somebody who used to be you.']],
+    opts:[O('"I do not want to be him. I want to be better."','+4 forehand, +4 serve',{ up:{ forehand:4,serve:4 },bond:{ viktor:12 },set:{ back2:'new' } }),O('"I just want one more big match."','+5 reflexes',{ up:{ reflexes:5 },bond:{ viktor:16 },set:{ back2:'one' } })] }) },
+  { id:'back3',title:'The same court',path:()=>chose('back2','new','one'),at:'match',when:c=>c.won&&G.rank<=100&&since('back2',8), scene:c=>({ ...roomOf(c.e),set:'court',place:c.e?c.e.name:'Center court',surface:c.e?c.e.surface:'Hard',cheer:true,flash:true,cast:[you([-.3,0],8,'wave'),mum([.9,.2],-40,'pump')],lines:[[null,'The last time you stood on a court this big, they carried you off it.',{cam:'me'}],['me',G.choices.back2==='one'?'I said I only wanted one more. I have changed my mind.':'Everybody keeps saying "he is back". I have never been here before. Not like this.'],['mum','Sit down before you fall over!',{cam:'wide'}]],
+    opts:[O('Thank the surgeon by name','+22 crowd, +15 respect',{ up:{ crowd:22,respect:15 } }),O('Kiss the court','+25 crowd, +12 hype',{ up:{ crowd:25,hype:12 } })] }) },
+  // ---- if you are very young
+  { id:'young1',title:'Chapter 6: fractions',path:()=>G.age<=17||isFrom('Fearless Upstart'),when:()=>G.totalWeeks>=4, scene:()=>({ set:'lounge',place:'A corner table, homework everywhere',cast:[mum([-.75,0],55,'hips'),you([.75,0],-52,'stand')],lines:[['mum','Your teacher rang. The exam is on Thursday.',{cam:'wide'}],['me','I have practice on Thursday.'],['mum','You have practice every Thursday until you are thirty-five. You have this exam once.']],
+    opts:[O('Take the exam','-15 energy, +8 respect',{ up:{ stamina:-15,respect:8 },bond:{ mum:16 },set:{ school:'yes' } }),O('"I am going to be a tennis player."','+4 speed',{ up:{ speed:4 },bond:{ mum:-14 },set:{ school:'no' } }),O('Do both and sleep on the bus','+3 reflexes, -30 energy',{ up:{ reflexes:3,stamina:-30 },bond:{ mum:8 },set:{ school:'yes' } })] }) },
+  { id:'young2',title:'The envelope',path:()=>chose('school','yes','no'),when:()=>since('young1',16), scene:()=>{ const y=chose('school','yes'); return { set:'home',place:'Home, the kitchen',cast:[mum([-.75,0],55,'hold'),you([.75,0],-52,'stand')],lines:y?[['mum','You passed. Seventy-one percent. In fractions!',{cam:'wide'}],['me','What do I do with it?'],['mum','Nothing. You put it in a drawer. And then you are never, ever stuck.']]:[['mum','They sent your books back. I put them in the cupboard.',{cam:'wide'}],['me','Are you still angry?'],['mum','I am not angry. I am keeping the books.']],
+      opts:y?[O('Frame it next to the trophies','+10 crowd',{ up:{ crowd:10 },bond:{ mum:10 } }),O('Help Milo with his homework','+8 respect, +2 reflexes',{ up:{ respect:8,reflexes:2 } })]:[O('Start again, one hour a night','+10 respect',{ up:{ respect:10 },bond:{ mum:24 } }),O('Win something and show her','+4 power',{ up:{ power:4 },bond:{ mum:4 } })] }; } },
+  // ---- somebody has to tell you the truth
+  { id:'truth1',title:'The tape',hint:'Twenty-six weeks on tour',path:()=>true,when:()=>G.totalWeeks>=28, scene:()=>({ set:'office',desk:true,place:'A dark room, a pause button',cast:[boxer('ana','Ana Petrov, analyst',[-.72,0],55,'point','#2d5f73'),you([.72,0],-55,'sit')],lines:[['ana','I have watched all your matches. On big points you go to the same corner. Eighty-one times out of a hundred.',{cam:'wide'}],['me','Which corner?'],['ana','You really do not know? Everybody else does.']],
+    opts:[O('Hire her','-$4,000, +5 reflexes, +3 serve',{ pay:-4000,up:{ reflexes:5,serve:3 },set:{ ana:'team' } }),O('"Tell me the corner and I will fix it."','+3 reflexes',{ up:{ reflexes:3 },set:{ ana:'once' } }),O('"I play by feel."','+3 forehand, +4 hype',{ up:{ forehand:3,hype:4 },bond:{ coach:6 },set:{ ana:'no' } })] }) },
+  { id:'truth2',title:'The other corner',path:()=>chose('ana','team','once'),at:'match',when:c=>c.won&&since('truth1',5)&&!(c.e&&c.e.doubles), scene:c=>({ set:'locker',place:'Locker room, ten minutes later',cast:[proCast(c.opp.name,[-.75,0],56,'hips'),you([.75,0],-54,'stand')],lines:[['pro','Match point. You always go wide. I was already standing there.',{cam:'wide'}],['me','I know.'],['pro','And you went down the middle!'],['me','I know.']],
+    opts:[O('Tell him about Ana','+10 respect',{ up:{ respect:10 },ps:'gentleman' }),O('Just smile','+10 hype, +2 reflexes',{ up:{ hype:10,reflexes:2 },ps:'iceman' })] }) },
+].map(c=>({ at:'week',arc:true,...c })));
+function theoOrMum(at,face){ return G.bond.theo>=45?theo(at,face,'stand'):mum(at,face,'stand'); }
+
+// ---------- TOUR LIFE ---------- small decisions between tournaments. They come round again, but never the same one twice until you have seen them all.
+// [title, place, set, who says it, what is said, choices]. The effect lasts: energy, money, skill and who trusts you.
+const LIFE=[
+  ['One seat left','Airport, gate 14','street','coach','The cheap flight has two stops and lands at five in the morning. The good one costs $300 more.',[O('Pay for the good flight','-$300, +20 energy',{ pay:-300,up:{ stamina:20 } }),O('Two stops','-15 energy, +2 stamina skill',{ up:{ stamina:-15 } },()=>{ G.st.stamina+=2; capStats(); })]],
+  ['Six o\'clock','A practice court in the dark','testcourt','coach','The only free court is at six in the morning. Or you sleep.',[O('Six o\'clock','+3 backhand, -15 energy',{ up:{ backhand:3,stamina:-15 },bond:{ coach:6 } }),O('Sleep','+25 energy',{ up:{ stamina:25 },bond:{ coach:-4 } })]],
+  ['The birthday cake','A players\' lounge','lounge','theo','It is somebody\'s birthday. There is cake. There is a lot of cake. Your match is tomorrow.',[O('One slice','+6 crowd',{ up:{ crowd:6 },bond:{ theo:4 } }),O('No cake','+2 speed',{ up:{ speed:2 },ps:'iceman' }),O('Three slices','+12 crowd, -10 energy',{ up:{ crowd:12,stamina:-10 },bond:{ theo:8 },ps:'joker' })]],
+  ['Forty autographs','Outside the gate','street','coach','Forty kids, one pen, and the bus leaves in four minutes.',[O('Miss the bus','+14 crowd, -$40',{ pay:-40,up:{ crowd:14 } }),O('Sign ten and run','+6 crowd, +1 speed',{ up:{ crowd:6,speed:1 } }),O('Take the bus','+10 energy',{ up:{ stamina:10,crowd:-4 } })]],
+  ['A hitting partner','Practice court 2','testcourt','coach','A top-twenty player needs somebody to hit with. Two hours, very hard. You play tonight.',[O('Go','+4 reflexes, -25 energy',{ up:{ reflexes:4,stamina:-25 } }),O('One hour only','+2 reflexes, -10 energy',{ up:{ reflexes:2,stamina:-10 } }),O('Not today','+8 energy',{ up:{ stamina:8 } })]],
+  ['Bad fish','A small restaurant','restaurant','theo','The fish smells of... fish. A lot of fish. It is the cheapest thing on the menu.',[O('Eat the fish','Free, and a small gamble',{},()=>{ if(rnd(2)) up('stamina',-25); else { up('stamina',15); G.money+=30; } }),O('Order the pasta','-$25, +12 energy',{ pay:-25,up:{ stamina:12 } })]],
+  ['Rain, day three','An indoor corridor','tunnel','coach','It has rained for three days. The others are playing cards. There is a wall.',[O('The wall','+3 volley',{ up:{ volley:3 } }),O('Cards','+$120 or nothing',{ bond:{ theo:5 } },()=>{ if(rnd(2)) G.money+=120; }),O('Skipping rope','+2 stamina skill',{},()=>{ G.st.stamina+=2; capStats(); })]],
+  ['Local radio','A very small studio','studio','coach','Local radio wants you at seven tomorrow. Nobody listens to it. Well, eleven people do.',[O('Go and be funny','+8 crowd, +4 hype',{ up:{ crowd:8,hype:4 },ps:'joker' }),O('Say no, politely','+10 energy',{ up:{ stamina:10 },ps:'gentleman' })]],
+  ['Your strings','The stringer\'s table','gym','coach','He can string it exactly like last week, or two pounds looser. It is hot out there.',[O('Same as always','+2 forehand',{ up:{ forehand:2 } }),O('Two pounds looser','+3 power, -1 forehand',{ up:{ power:3,forehand:-1 } })]],
+  ['A lost bag','Baggage hall, belt 6','street','coach','Your bag went to another country. It is having a lovely time there.',[O('Borrow a racket and laugh','+8 crowd, +2 reflexes',{ up:{ crowd:8,reflexes:2 },ps:'joker' }),O('Shout at the man','+6 hype, -6 respect',{ up:{ hype:6,respect:-6 },ps:'maverick' }),O('Buy new clothes','-$150, +6 respect',{ pay:-150,up:{ respect:6 } })]],
+  ['He wants to swap','Practice draw','testcourt','theo','A young player asks to swap practice times with you. His mum is only here in the morning.',[O('Swap','+8 respect',{ up:{ respect:8 },bond:{ mum:3 },ps:'gentleman' }),O('Keep your time','+2 serve',{ up:{ serve:2 } })]],
+  ['Ice bath','A blue plastic bin','clinic','coach','Eleven minutes in the ice. It works. It also feels like the end of the world.',[O('Eleven minutes','+30 energy',{ up:{ stamina:30 } }),O('Two minutes and a lot of noise','+12 energy, +6 crowd',{ up:{ stamina:12,crowd:6 } })]],
+];
+async function lifeMoment(){ if(G.totalWeeks<3||G.injury||rnd(100)>=34) return false; const seen=G.lifeSeen=G.lifeSeen||[]; if(seen.length>=LIFE.length) seen.length=0; const left=LIFE.map((_,i)=>i).filter(i=>!seen.includes(i)), i=left[rnd(left.length)]; seen.push(i); await playLife(LIFE[i]); return true; }
+async function playLife([title,place,set,who,text,opts]){ const L=opts.filter(o=>!o[3]||o[3]<=G.money), c=who==='theo'&&!(G.bond.theo>=40)?'coach':who, W=c==='theo'?theo([-.72,0],52,'talk'):coach([-.72,0],52,'talk'), i=await CUT.play({ set,place,title,cast:[W,you([.72,0],-52,'stand')],lines:[[W.id,text,{cam:'wide'}]],opts:L }); const o=L[Math.max(0,i)]; o[2](); toast(o[1]); capStats(); updatePersona(); save(); }
 </script>
 <script>
 // ============================================================================
@@ -4321,9 +4481,9 @@ function controlsHtml(){
 // ---------- title and creation ----------
 function titleScreen(){
   document.body.dataset.surface='Hard'; const all=careers(), last=all.find(c=>c.g), has=!!last;
-  app.innerHTML=`<div id="title"><div class="panel"><h1>ATP Tour 2026</h1><p>Start at #850. Play the big points yourself. Win a Grand Slam.</p>
+  app.innerHTML=`<div id="title"><div class="panel"><h1>ATP Tour 2026</h1><p>Start at the bottom. Play the big points yourself. Win a Grand Slam.</p>
   <div class="acct">${USER?`<span>Logged in as <b>${esc(userName())}</b></span>${btn('logout','Log out')}`:`<span>Playing as a guest</span>${btn('login','Log in or sign up')}`}</div>
-  ${has?btn('cont',`Continue career<small>${esc(last.g.first)} ${esc(last.g.last)}, #${+last.g.rank}</small>`,'go'):''}${all.length?btn('saves',`My careers (${all.length})`):''}${btn('create','New career',has?'':'go')}${btn('practice','Practice court')}${btn('quick','Quick match')}${btn('opts','Controls and settings')}
+  ${has?btn('cont',`Continue career<small>${esc(last.g.first)} ${esc(last.g.last)}, #${+last.g.rank}</small>`,'go'):''}${all.length?btn('saves',`My careers (${all.length})<small>Play, switch or delete</small>`):''}${btn('create','New career',has?'':'go')}${btn('practice','Practice court')}${btn('quick','Quick match')}${btn('opts','Controls and settings')}
   <p class="small">Game design by Ayan</p></div><canvas id="attract"></canvas></div>`; ATTRACT.look=null; ATTRACT.start($('#attract'),['Hard','Clay','Grass'][rnd(3)]); }
 // Log in, or make a login
 function loginScreen(isNew,name='',msg=''){ if(!$('#title .panel')||$('#title .panel.wide')) titleScreen(); const box=(id,l,type,ac,v='',max=40)=>`<label class="f">${l}<input id="${id}" type="${type}" maxlength="${max}" autocomplete="${ac}" autocapitalize="none" spellcheck="false" value="${esc(v)}"></label>`;
@@ -4349,7 +4509,7 @@ function createScreen(){
   <label class="f">Birth month<select id="c5" data-set="d:birthMonth">${MONTHS.map((m,i)=>`<option value="${i}" ${d.birthMonth==i?'selected':''}>${m}</option>`).join('')}</select></label>
   <label class="f">Week<select id="c6" data-set="d:birthWeek">${[1,2,3,4].map(i=>`<option ${d.birthWeek==i?'selected':''}>${i}</option>`).join('')}</select></label></div></fieldset>
   <fieldset><legend>Look</legend>${S('shirt',KITS,'Shirt')}<br>${S('skin',SKINS,'Skin')}</fieldset><fieldset><legend>Height, hair and headwear</legend>${lookPicker(d.look)}</fieldset>
-  <fieldset><legend>Backstory</legend>${P('origin',ORIGINS.map(o=>[o.name+', '+o.age,o.text]))}</fieldset>
+  <fieldset><legend>Backstory</legend>${P('origin',ORIGINS.map(o=>[`${o.name}, ${o.age}`,`Starts near #${o.rank}. ${o.text}`]))}</fieldset>
   <fieldset><legend>Playstyle</legend><div class="pick">${PLAYSTYLES.map((o,i)=>`<button data-act="draft|playstyle|${i}" aria-pressed="${d.playstyle===i}"><b>${o.name}</b><span>${o.text}</span>${bars5(STYLE5[o.name])}</button>`).join('')}</div></fieldset>
   <fieldset><legend>Whose swing is yours?</legend>${swingPicker(d.sw)}</fieldset>
   <fieldset><legend>Your swing and serve types</legend>${typePicker(d.sw)}</fieldset>
@@ -4475,7 +4635,7 @@ const VIEW={
     <div class="cols"><section class="card"><h3>Head to head</h3>${h.length?`<table>${h.map(([n,r])=>`<tr><td>${esc(n)}</td><td class="r num"><b>${r[0]}-${r[1]}</b></td><td class="r small">${r[0]+r[1]>=2?'Scouted':''}</td></tr>`).join('')}</table>`:'<p>No matches yet. Play someone twice to unlock a scouting report.</p>'}</section>
     <section class="card"><h3>Career numbers</h3><div class="list">${[['Best ranking','#'+G.bestRank],['Doubles ranking','#'+G.drank],['Doubles won-lost',G.dw.join('-')],['Medals',(G.medals||[]).length],['Prize money kept',cash(G.prize)],['Best win streak',G.bestStreak],['Aces',G.stats.aces],['Winners',G.stats.winners],['Fastest shot',G.stats.fastest+' mph']].map(r=>`<div class="row between"><span>${r[0]}</span><b class="num">${r[1]}</b></div>`).join('')}</div></section></div>
     <div class="cols"><section class="card"><h3>Top 15</h3><table>${tbl(TOUR.slice(0,15))}</table></section><section class="card"><h3>Around you</h3><table>${tbl(near)}</table><p class="small soft">Points last one season, so you defend them a year later.</p></section></div>`; },
-  settings(){ return `<h2>Settings</h2><section class="card"><h3>Your backhand</h3><div class="pick">${[[2,'Two-handed','Steadier against big serves'],[1,'One-handed','More reach and a better slice']].map(([k,n,t])=>`<button data-act="bh|${k}" aria-pressed="${(G.bh||2)===k}"><b>${n}</b><span>${t}</span></button>`).join('')}</div></section>${settingsHtml()}<section class="card"><h3>Move this career to another computer</h3><p>Copy this code, then paste it into the same box on the other computer and press Load. It is added next to the careers already there.</p><textarea id="saveCode" rows="3" aria-label="Save code">${btoa(unescape(encodeURIComponent(JSON.stringify(G))))}</textarea><div class="row">${btn('copySave','Copy code','go')}${btn('loadCode','Load code in the box','line')}${btn('saves','Switch career','line')}${btn('title','Back to title','line')}</div></section>`; },
+  settings(){ return `<h2>Settings</h2><section class="card"><h3>Your backhand</h3><div class="pick">${[[2,'Two-handed','Steadier against big serves'],[1,'One-handed','More reach and a better slice']].map(([k,n,t])=>`<button data-act="bh|${k}" aria-pressed="${(G.bh||2)===k}"><b>${n}</b><span>${t}</span></button>`).join('')}</div></section>${settingsHtml()}<section class="card"><h3>Move this career to another computer</h3><p>Copy this code, then paste it into the same box on the other computer and press Load. It is added next to the careers already there.</p><textarea id="saveCode" rows="3" aria-label="Save code">${btoa(unescape(encodeURIComponent(JSON.stringify(G))))}</textarea><div class="row">${btn('copySave','Copy code','go')}${btn('loadCode','Load code in the box','line')}${btn('saves','Switch career','line')}${btn('title','Back to title','line')}</div></section><section class="card"><h3>Delete this career</h3><p>This removes ${esc(G.first)} ${esc(G.last)} from this computer for good. Your other careers stay.</p>${btn('eraseThis','Delete this career','danger')}</section>`; },
 };
 function settingsHtml(){
   return `<div class="cols"><section class="card"><h3>Difficulty</h3><div class="pick">${[['rookie','Your feet help even before you press'],['pro','You run, or hold the shot button to go'],['legend','Fast opponents, very little help']].map(([k,t])=>`<button data-act="level|${k}" aria-pressed="${SET.level===k}"><b>${LEVELS[k].name}</b><span>${t}</span></button>`).join('')}</div>
@@ -4513,6 +4673,7 @@ const ACT={
   found(i){ FIND.go(+i); }, more(k){ showAll[k]=!showAll[k]; render(); }, tension(v){ G.tension_lbs=+v; fail(`Strung at ${v} lbs.`); },
   grunt(k){ const st=G_live(); if(st){ G.grunt=k; save(); render(); } else { draft.grunt=k; createScreen(); } GRUNT.demo(k); },
   saves(){ if(G) save(); savesScreen(); }, open(n){ if(loadSlot(+n)) render('hub'); else toast('That save could not be read.'); },
+  async eraseThis(){ await this.erase(SLOT); },
   async erase(n){ const c=careers().find(c=>c.n===+n); if(!c) return savesScreen(); const who=c.g?`${esc(c.g.first)} ${esc(c.g.last)}`:'this career'; if(await ask(`<h2>Delete ${who}?</h2><p>The career is gone for good. You cannot undo this.</p>${picks([['Keep it'],['Delete it']])}`)!==1) return; deleteCareer(+n); savesScreen(); },
   create(){ if(hasSave()&&!freeSlot()){ savesScreen(); return toast(`All ${MAX_CAREERS} places are taken. Delete a career first.`); } draft=null; createScreen(); },
   draft(k,i){ draft[k]=+i; if(k==='playstyle'&&!draft.own){ const id=STYLE_IDOLS[PLAYSTYLES[i].name][0]; draft.sw={ fore:id,back:id,serve:id,t:draft.sw.t }; } createScreen(); },
@@ -4559,7 +4720,7 @@ const ACT={
     const us=e.doubles?`You and ${esc(e.partner.name)}`:'You', him=esc(opp.name)+(e.doubles?` and ${esc(o.opp2.name)}`:'');
     await ask(`<h2>${f.medal?`${f.medal} medal`:f.champion?`Champion${e.doubles?'s':''} of the ${esc(e.name)}`:r.won?`${us} beat ${him}`:r.retired?'You retired':`${him} ${e.doubles?'win':'wins'}`}</h2><p style="font:700 30px var(--head)">${r.score||'Unfinished'}</p>${statLine(r.stats)}${payLine(f.pay)}${e.doubles?dRankLine(f.points,f.before):rankLine(f.points,f.before)}${e.doubles?'<p class="small soft">+1 volley from playing at the net.</p>':''}${f.notes.map(n=>`<p>${esc(n)}</p>`).join('')}${f.injury?`<p class="bad"><b>${f.injury.type}.</b> ${f.injury.weeks} week${f.injury.weeks>1?'s':''} out.</p>`:''}${picks([['Continue']])}`);
     if(f.injury) await injuryScene(f.injury); const told=await storyMoment('match',ctx); if(!told&&!e.doubles&&rnd(3)===0) await story(f.story,opp,r.won,e); if(f.press) await pressConference(f.champion?`${e.name} champion`:`${e.name}, ${rn.toLowerCase()}`,opp,r.won); await afterMatch(); },
-  async rest(){ if(G.event&&G.played<MAX_MATCHES&&!G.injury&&await ask(`<h2>Skip your match?</h2><p>You are still in the ${G.event.name}. Resting now means a default and costs some points.</p>${picks([['Stay in the tournament'],['Rest anyway']])}`)!==1) return; const l=advanceWeek(); save(); await weekSummary(l); await storyMoment('week'); await newOffers(); render('hub'); },
+  async rest(){ if(G.event&&G.played<MAX_MATCHES&&!G.injury&&await ask(`<h2>Skip your match?</h2><p>You are still in the ${G.event.name}. Resting now means a default and costs some points.</p>${picks([['Stay in the tournament'],['Rest anyway']])}`)!==1) return; const l=advanceWeek(); save(); await weekSummary(l); if(!await storyMoment('week')) await lifeMoment(); await newOffers(); render('hub'); },
   // settings
   bh(k){ G.bh=+k; if(SWINGS[G.sw.back].h!==+k) G.sw.back=+k===1?'Roger Federer':'Novak Djokovic'; save(); render(); }, level(k){ SET.level=k; refreshSettings(); }, points(v){ SET.points=v; refreshSettings(); }, preset(k){ SET.preset=k; SET.keys=JSON.parse(JSON.stringify(PRESETS[k].keys)); refreshSettings(); },
   bind(a){ INPUT.capturing=a; refreshSettings(); INPUT.capture=c=>{ INPUT.capturing=null; if(c){ for(const k in SET.keys) if(k!==a&&!(k==='sprint'||a==='sprint')) { const left=SET.keys[k].filter(x=>x!==c); if(left.length) SET.keys[k]=left; else SET.keys[k]=[SET.keys[a][0]]; } SET.keys[a]=[c]; SET.preset='custom'; } refreshSettings(); }; },
